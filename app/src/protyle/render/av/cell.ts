@@ -1,5 +1,7 @@
 import {getAVCellShowIcon} from "./entryIcon";
-import {hasAVScalarContent, isAVDateType, isAVReadonlyType, isAVRichTextType, isAVSelectType, isAVSingleSelectType, isAVTextType, isAVTimestampType, usesAVRollupCellRenderer} from "./capabilities";
+// revlis3m mods: "status" is written out next to "select" in this file instead of calling isAVSelectType /
+// isAVSingleSelectType, because SiYuan tests run functions of this file with only the names those functions used before.
+import {hasAVScalarContent, isAVDateType, isAVReadonlyType, isAVRichTextType, isAVSelectType, isAVTextType, isAVTimestampType, usesAVRollupCellRenderer} from "./capabilities";
 import {isTableLikeView} from "./viewType";
 import {ensureAVColumnWindow} from "./columnWindow";
 import {isAVRenderData} from "./renderData";
@@ -245,7 +247,7 @@ export const genCellValueByElement = (colType: TAVCol, cellElement: HTMLElement)
         const cellValue = storedCellValue;
         if (colType === "mAsset" && !cellValue.mAsset) {
             cellValue.mAsset = [];
-        } else if (isAVSelectType(colType) && !cellValue.mSelect) {
+        } else if ((colType === "mSelect" || colType === "select" || colType === "status") && !cellValue.mSelect) {
             cellValue.mSelect = [];
         } else if (colType === "location") {
             cellValue.location = createAVLocationReplacement(cellValue.location);
@@ -279,7 +281,7 @@ export const genCellValueByElement = (colType: TAVCol, cellElement: HTMLElement)
             }
             cellValue.block.icon = cellElement.querySelector<HTMLElement>(".b3-menu__avemoji")?.dataset.unicode || "";
         }
-    } else if (isAVSelectType(colType)) {
+    } else if (colType === "mSelect" || colType === "select" || colType === "status") {
         const mSelect: IAVCellSelectValue[] = [];
         cellElement.querySelectorAll(".b3-chip").forEach((item: HTMLElement) => {
             mSelect.push({
@@ -394,7 +396,7 @@ const transformCellValue = (colType: TAVCol, value: IAVCellValue): IAVCellValue 
         newValue[colType as "text"] = {
             content: getCellValueContent(value).toString()
         };
-    } else if (isAVSelectType(colType)) {
+    } else if (colType === "mSelect" || colType === "select" || colType === "status") {
         newValue.mSelect = [{
             content: getCellValueContent(value).toString(),
             color: "1"
@@ -442,7 +444,7 @@ const transformCellValue = (colType: TAVCol, value: IAVCellValue): IAVCellValue 
 export const genCellValue = (colType: TAVCol, value: string | any, dateFormat: TAVDateFormat = "") => {
     let cellValue: IAVCellValue = {
         type: colType,
-        [isAVSingleSelectType(colType) ? "mSelect" : colType]: value as IAVCellDateValue
+        [colType === "select" || colType === "status" ? "mSelect" : colType]: value as IAVCellDateValue
     };
     if (typeof value === "string" && value) {
         if (colType === "location") {
@@ -462,7 +464,7 @@ export const genCellValue = (colType: TAVCol, value: string | any, dateFormat: T
                     content: value
                 }
             };
-        } else if (isAVSelectType(colType)) {
+        } else if (colType === "mSelect" || colType === "select" || colType === "status") {
             cellValue = {
                 type: colType,
                 mSelect: [{
@@ -1454,7 +1456,7 @@ export const updateCellsValue = async (protyle: IProtyle, nodeElement: HTMLEleme
                 }
                 newValue = (oldValue.mAsset || []).concat(htmlValue);
             }
-        } else if (isAVSelectType(type)) {
+        } else if (type === "mSelect" || type === "select" || type === "status") {
             // 不传入为删除
             if (typeof value === "string") {
                 const oldSelectValues = replaceSelectValues ? [] : oldValue.mSelect || [];
@@ -1536,7 +1538,7 @@ export const updateCellsValue = async (protyle: IProtyle, nodeElement: HTMLEleme
             (cellValue.type === "relation" && typeof cellValue.relation === "string")) {
             break;
         }
-        if (columns && isAVSelectType(type)) {
+        if (columns && (type === "mSelect" || type === "select" || type === "status")) {
             const operations = mergeAddOption(columns.find(e => e.id === colId), cellValue, avID);
             doOperations.push(...operations.doOperations);
             undoOperations.push(...operations.undoOperations);
@@ -1760,9 +1762,9 @@ export const renderCell = (cellValue: IAVCellValue, rowIndex = 0, showIcon = tru
         text = `<div class="av__cellprimary">${text}</div>`;
     } else if (cellValue.type === "number") {
         text = `<span class="av__celltext" data-content="${cellValue?.number.isNotEmpty ? cellValue?.number.content : ""}">${cellValue?.number.formattedContent || cellValue?.number.content || ""}</span>`;
-    } else if (isAVSelectType(cellValue.type)) {
+    } else if (cellValue.type === "mSelect" || cellValue.type === "select" || cellValue.type === "status") {
         cellValue?.mSelect?.forEach((item, index) => {
-            if (isAVSingleSelectType(cellValue.type) && index > 0) {
+            if ((cellValue.type === "select" || cellValue.type === "status") && index > 0) {
                 return;
             }
             const option = selectOptions?.find(selectOption => selectOption.name === item.content);

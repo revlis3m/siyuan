@@ -1,4 +1,5 @@
-import {isAVDateType, isAVSelectType, isAVSingleSelectType, isAVTextType} from "./capabilities";
+// revlis3m mods: "status" is written out next to "select" here, like in cell.ts (SiYuan tests load this file without capabilities).
+import {isAVDateType, isAVSelectType, isAVTextType} from "./capabilities";
 import type {IAVSelectedCell} from "./selectionState";
 import {createAVLocationReplacement, isAVLocationEmpty} from "./locationValue";
 
@@ -94,7 +95,7 @@ export const cellValueIsEmpty = (value: IAVCellValue, useRenderedContent = false
         return value.number ? !value.number.isNotEmpty : true;
     }
     if ((isAVSelectType(value.type) || value.type === "mAsset")) {
-        if (value[(isAVSingleSelectType(value.type) ? "mSelect" : value.type) as "mSelect"]?.length > 0) {
+        if (value[(value.type === "select" || value.type === "status" ? "mSelect" : value.type) as "mSelect"]?.length > 0) {
             return false;
         }
         return true;
@@ -132,7 +133,7 @@ export const genEmptyAVCellValue = (colType: TAVCol): IAVCellValue => {
         cellValue[colType as "text"] = {
             content: "",
         };
-    } else if (isAVSelectType(colType)) {
+    } else if (colType === "mSelect" || colType === "select" || colType === "status") {
         cellValue.mSelect = [];
     } else if (colType === "mAsset") {
         cellValue.mAsset = [];
@@ -168,7 +169,7 @@ export const genEmptyAVCellValue = (colType: TAVCol): IAVCellValue => {
 export const cloneAVCellValueSnapshot = (value: IAVCellValue): IAVCellValue => {
     const snapshot = JSON.parse(JSON.stringify(value, (key, item) =>
         ["renderedContent", "hasRenderTemplate"].includes(key) ? undefined : item)) as IAVCellValue;
-    if (isAVSelectType(snapshot.type) && !snapshot.mSelect) {
+    if ((snapshot.type === "mSelect" || snapshot.type === "select" || snapshot.type === "status") && !snapshot.mSelect) {
         snapshot.mSelect = [];
     } else if (snapshot.type === "mAsset" && !snapshot.mAsset) {
         snapshot.mAsset = [];
