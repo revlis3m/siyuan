@@ -44,9 +44,11 @@ jobs:
       - name: Editor tests (databases and mods)
         working-directory: app
         # Since SiYuan 3.8.12 some of these tests start Electron: they need a display (xvfb) and the Chromium sandbox,
-        # which Ubuntu 24.04 blocks unless unprivileged user namespaces are allowed.
+        # which Ubuntu 24.04 blocks unless unprivileged user namespaces are allowed. Electron is installed first so that
+        # parallel tests do not start it while it is still being written (spawn ETXTBSY).
         run: >
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 &&
+          node node_modules/electron/install.js &&
           xvfb-run -a node --import tsx --test --test-concurrency=4
           "src/protyle/render/av/**/*.test.ts"
           src/protyle/util/maskAmountsText.test.ts
