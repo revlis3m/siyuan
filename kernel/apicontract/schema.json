@@ -6564,7 +6564,10 @@
             "list",
             "gallery",
             "kanban",
-            "calendar"
+            "calendar",
+            "timeline",
+            "chart",
+            "form"
           ]
         },
         "views": {
@@ -7112,7 +7115,10 @@
             "list",
             "gallery",
             "kanban",
-            "calendar"
+            "calendar",
+            "timeline",
+            "chart",
+            "form"
           ]
         }
       },
@@ -8118,7 +8124,10 @@
             "list",
             "gallery",
             "kanban",
-            "calendar"
+            "calendar",
+            "timeline",
+            "chart",
+            "form"
           ]
         },
         "viewName": {
@@ -8640,6 +8649,425 @@
       },
       "required": [
         "keyID"
+      ],
+      "additionalProperties": false
+    },
+    "AVChartCategory": {
+      "type": "object",
+      "properties": {
+        "color": {
+          "type": "string"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "empty": {
+          "type": "boolean"
+        },
+        "key": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "resolvedColor": {
+          "$ref": "#/$defs/AVAttributeViewColor"
+        },
+        "start": {
+          "type": "integer"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "count",
+        "key",
+        "label",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "AVChartData": {
+      "type": "object",
+      "properties": {
+        "categories": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/AVChartCategory"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "itemCount": {
+          "type": "integer"
+        },
+        "measure": {
+          "type": "string",
+          "enum": [
+            "count",
+            "sum",
+            "average",
+            "min",
+            "max"
+          ]
+        },
+        "series": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/AVChartSeries"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stackType": {
+          "type": "string"
+        },
+        "total": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "xType": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "categories",
+        "itemCount",
+        "measure",
+        "series",
+        "stackType",
+        "total",
+        "xType"
+      ],
+      "additionalProperties": false
+    },
+    "AVChartItem": {
+      "type": "object",
+      "properties": {
+        "blockID": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "isDetached": {
+          "type": "boolean"
+        },
+        "title": {
+          "type": "string"
+        },
+        "valueID": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "blockID",
+        "id",
+        "isDetached",
+        "title",
+        "valueID"
+      ],
+      "additionalProperties": false
+    },
+    "AVChartSeries": {
+      "type": "object",
+      "properties": {
+        "color": {
+          "type": "string"
+        },
+        "counts": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "empty": {
+          "type": "boolean"
+        },
+        "items": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/$defs/AVChartItem"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "key": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "resolvedColor": {
+          "$ref": "#/$defs/AVAttributeViewColor"
+        },
+        "values": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "counts",
+        "items",
+        "key",
+        "label",
+        "values"
+      ],
+      "additionalProperties": false
+    },
+    "AVChartSettings": {
+      "type": "object",
+      "properties": {
+        "chartType": {
+          "type": "string",
+          "enum": [
+            "",
+            "bar",
+            "horizontalBar",
+            "line",
+            "donut",
+            "number"
+          ]
+        },
+        "cumulative": {
+          "type": "boolean"
+        },
+        "dateBucket": {
+          "type": "string",
+          "enum": [
+            "",
+            "day",
+            "week",
+            "month",
+            "quarter",
+            "year"
+          ]
+        },
+        "height": {
+          "type": "integer"
+        },
+        "measure": {
+          "type": "string",
+          "enum": [
+            "",
+            "count",
+            "sum",
+            "average",
+            "min",
+            "max"
+          ]
+        },
+        "showDataLabels": {
+          "type": "boolean"
+        },
+        "showEmptyGroups": {
+          "type": "boolean"
+        },
+        "showLegend": {
+          "type": "boolean"
+        },
+        "sort": {
+          "type": "string",
+          "enum": [
+            "",
+            "default",
+            "valueDesc",
+            "valueAsc",
+            "labelAsc"
+          ]
+        },
+        "stackKeyID": {
+          "type": "string"
+        },
+        "valueKeyID": {
+          "type": "string"
+        },
+        "xKeyID": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "chartType",
+        "cumulative",
+        "dateBucket",
+        "height",
+        "measure",
+        "showDataLabels",
+        "showEmptyGroups",
+        "showLegend",
+        "sort",
+        "stackKeyID",
+        "valueKeyID",
+        "xKeyID"
+      ],
+      "additionalProperties": false
+    },
+    "AVChartSettingsInput": {
+      "type": "object",
+      "properties": {
+        "chartType": {
+          "type": "string",
+          "enum": [
+            "",
+            "bar",
+            "horizontalBar",
+            "line",
+            "donut",
+            "number"
+          ]
+        },
+        "cumulative": {
+          "type": "boolean"
+        },
+        "dateBucket": {
+          "type": "string",
+          "enum": [
+            "",
+            "day",
+            "week",
+            "month",
+            "quarter",
+            "year"
+          ]
+        },
+        "height": {
+          "type": "integer"
+        },
+        "measure": {
+          "type": "string",
+          "enum": [
+            "",
+            "count",
+            "sum",
+            "average",
+            "min",
+            "max"
+          ]
+        },
+        "showDataLabels": {
+          "type": "boolean"
+        },
+        "showEmptyGroups": {
+          "type": "boolean"
+        },
+        "showLegend": {
+          "type": "boolean"
+        },
+        "sort": {
+          "type": "string",
+          "enum": [
+            "",
+            "default",
+            "valueDesc",
+            "valueAsc",
+            "labelAsc"
+          ]
+        },
+        "stackKeyID": {
+          "type": "string"
+        },
+        "valueKeyID": {
+          "type": "string"
+        },
+        "xKeyID": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "chartType",
+        "dateBucket",
+        "height",
+        "measure",
+        "showDataLabels",
+        "showEmptyGroups",
+        "showLegend",
+        "sort",
+        "stackKeyID",
+        "valueKeyID",
+        "xKeyID"
       ],
       "additionalProperties": false
     },
@@ -9317,6 +9745,182 @@
       ],
       "additionalProperties": false
     },
+    "AVFormField": {
+      "type": "object",
+      "properties": {
+        "default": {
+          "type": "string",
+          "enum": [
+            "",
+            "value",
+            "today",
+            "last"
+          ]
+        },
+        "keyID": {
+          "type": "string"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "showWhenKeyID": {
+          "type": "string"
+        },
+        "showWhenValues": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "default",
+        "keyID",
+        "required",
+        "showWhenKeyID",
+        "showWhenValues",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "AVFormFieldInput": {
+      "type": "object",
+      "properties": {
+        "default": {
+          "type": "string",
+          "enum": [
+            "",
+            "value",
+            "today",
+            "last"
+          ]
+        },
+        "keyID": {
+          "type": "string"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "showWhenKeyID": {
+          "type": "string"
+        },
+        "showWhenValues": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "default",
+        "keyID",
+        "required",
+        "showWhenKeyID",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "AVFormSettings": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "fields": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/AVFormField"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "submitLabel": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "description",
+        "fields",
+        "submitLabel",
+        "title"
+      ],
+      "additionalProperties": false
+    },
+    "AVFormSettingsInput": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "fields": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/AVFormFieldInput"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "submitLabel": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "description",
+        "submitLabel",
+        "title"
+      ],
+      "additionalProperties": false
+    },
     "AVGallery": {
       "anyOf": [
         {
@@ -9785,7 +10389,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "updated": {
@@ -9862,7 +10467,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             }
           },
@@ -10575,7 +11181,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "updated": {
@@ -10652,7 +11259,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             }
           },
@@ -10758,7 +11366,8 @@
             "checkbox",
             "relation",
             "rollup",
-            "lineNumber"
+            "lineNumber",
+            "status"
           ]
         },
         "updated": {
@@ -10928,6 +11537,208 @@
             },
             "settings": {
               "$ref": "#/$defs/AVCalendarSettings"
+            }
+          },
+          "required": [
+            "columns",
+            "settings"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "AVLayoutChart": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "columns": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/AVViewTableColumn"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "id": {
+              "type": "string"
+            },
+            "rowIds": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "settings": {
+              "$ref": "#/$defs/AVChartSettings"
+            },
+            "showIcon": {
+              "type": "boolean"
+            },
+            "showRelationIcon": {
+              "type": "boolean"
+            },
+            "spec": {
+              "type": "integer"
+            },
+            "wrapField": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "columns",
+            "settings",
+            "spec",
+            "id",
+            "showIcon",
+            "wrapField"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "columns": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/AVViewTableColumn"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "rowIds": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "settings": {
+              "$ref": "#/$defs/AVChartSettings"
+            }
+          },
+          "required": [
+            "columns",
+            "settings"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "AVLayoutForm": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "columns": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/AVViewTableColumn"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "id": {
+              "type": "string"
+            },
+            "rowIds": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "settings": {
+              "$ref": "#/$defs/AVFormSettings"
+            },
+            "showIcon": {
+              "type": "boolean"
+            },
+            "showRelationIcon": {
+              "type": "boolean"
+            },
+            "spec": {
+              "type": "integer"
+            },
+            "wrapField": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "columns",
+            "settings",
+            "spec",
+            "id",
+            "showIcon",
+            "wrapField"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "columns": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/AVViewTableColumn"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "rowIds": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "settings": {
+              "$ref": "#/$defs/AVFormSettings"
             }
           },
           "required": [
@@ -11340,6 +12151,107 @@
           },
           "required": [
             "columns"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "AVLayoutTimeline": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "columns": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/AVViewTableColumn"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "id": {
+              "type": "string"
+            },
+            "rowIds": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "settings": {
+              "$ref": "#/$defs/AVTimelineSettings"
+            },
+            "showIcon": {
+              "type": "boolean"
+            },
+            "showRelationIcon": {
+              "type": "boolean"
+            },
+            "spec": {
+              "type": "integer"
+            },
+            "wrapField": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "columns",
+            "settings",
+            "spec",
+            "id",
+            "showIcon",
+            "wrapField"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "columns": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/AVViewTableColumn"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "rowIds": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "settings": {
+              "$ref": "#/$defs/AVTimelineSettings"
+            }
+          },
+          "required": [
+            "columns",
+            "settings"
           ],
           "additionalProperties": false
         }
@@ -12474,7 +13386,10 @@
             "list",
             "gallery",
             "kanban",
-            "calendar"
+            "calendar",
+            "timeline",
+            "chart",
+            "form"
           ]
         },
         "views": {
@@ -13067,6 +13982,15 @@
         "desc": {
           "type": "string"
         },
+        "group": {
+          "type": "string",
+          "enum": [
+            "",
+            "todo",
+            "inProgress",
+            "complete"
+          ]
+        },
         "name": {
           "type": "string"
         },
@@ -13095,6 +14019,22 @@
           ]
         },
         "desc": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "group": {
+          "enum": [
+            "",
+            "todo",
+            "inProgress",
+            "complete"
+          ],
           "anyOf": [
             {
               "type": "string"
@@ -13161,6 +14101,12 @@
             "calendarTargetDate": {
               "type": "integer"
             },
+            "chart": {
+              "$ref": "#/$defs/AVChartSettings"
+            },
+            "chartData": {
+              "$ref": "#/$defs/AVChartData"
+            },
             "columns": {
               "anyOf": [
                 {
@@ -13223,6 +14169,22 @@
                   "type": "null"
                 }
               ]
+            },
+            "form": {
+              "$ref": "#/$defs/AVFormSettings"
+            },
+            "formLast": {
+              "type": "object",
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/AVValue"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
             },
             "group": {
               "anyOf": [
@@ -13322,6 +14284,35 @@
                 }
               ]
             },
+            "timeline": {
+              "$ref": "#/$defs/AVTimelineSettings"
+            },
+            "timelineItems": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/AVTimelineItem"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "timelineUnscheduled": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/AVTableRow"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
             "wrapField": {
               "type": "boolean"
             }
@@ -13360,6 +14351,12 @@
             "calendarTargetDate": {
               "type": "integer"
             },
+            "chart": {
+              "$ref": "#/$defs/AVChartSettings"
+            },
+            "chartData": {
+              "$ref": "#/$defs/AVChartData"
+            },
             "columns": {
               "anyOf": [
                 {
@@ -13379,6 +14376,22 @@
                   "type": "null"
                 }
               ]
+            },
+            "form": {
+              "$ref": "#/$defs/AVFormSettings"
+            },
+            "formLast": {
+              "type": "object",
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/AVValue"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
             },
             "nested": {
               "$ref": "#/$defs/AVNestedResult"
@@ -13405,6 +14418,35 @@
                   "type": "null"
                 }
               ]
+            },
+            "timeline": {
+              "$ref": "#/$defs/AVTimelineSettings"
+            },
+            "timelineItems": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/AVTimelineItem"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "timelineUnscheduled": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/AVTableRow"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
             }
           },
           "required": [
@@ -13460,7 +14502,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             }
           },
@@ -13598,7 +14641,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "updated": {
@@ -13692,6 +14736,107 @@
       "required": [
         "cells",
         "id"
+      ],
+      "additionalProperties": false
+    },
+    "AVTimelineItem": {
+      "type": "object",
+      "properties": {
+        "blockID": {
+          "type": "string"
+        },
+        "color": {
+          "$ref": "#/$defs/AVValueSelect"
+        },
+        "end": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "string"
+        },
+        "invalid": {
+          "type": "boolean"
+        },
+        "isNotTime": {
+          "type": "boolean"
+        },
+        "start": {
+          "type": "integer"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "blockID",
+        "end",
+        "id",
+        "invalid",
+        "isNotTime",
+        "start",
+        "title"
+      ],
+      "additionalProperties": false
+    },
+    "AVTimelineSettings": {
+      "type": "object",
+      "properties": {
+        "colorBy": {
+          "type": "string"
+        },
+        "endKeyID": {
+          "type": "string"
+        },
+        "startKeyID": {
+          "type": "string"
+        },
+        "zoom": {
+          "type": "string",
+          "enum": [
+            "",
+            "day",
+            "week",
+            "month",
+            "quarter"
+          ]
+        }
+      },
+      "required": [
+        "colorBy",
+        "endKeyID",
+        "startKeyID",
+        "zoom"
+      ],
+      "additionalProperties": false
+    },
+    "AVTimelineSettingsInput": {
+      "type": "object",
+      "properties": {
+        "colorBy": {
+          "type": "string"
+        },
+        "endKeyID": {
+          "type": "string"
+        },
+        "startKeyID": {
+          "type": "string"
+        },
+        "zoom": {
+          "type": "string",
+          "enum": [
+            "",
+            "day",
+            "week",
+            "month",
+            "quarter"
+          ]
+        }
+      },
+      "required": [
+        "colorBy",
+        "endKeyID",
+        "startKeyID",
+        "zoom"
       ],
       "additionalProperties": false
     },
@@ -13828,7 +14973,8 @@
             "checkbox",
             "relation",
             "rollup",
-            "lineNumber"
+            "lineNumber",
+            "status"
           ]
         },
         "updated": {
@@ -14563,7 +15709,8 @@
             "checkbox",
             "relation",
             "rollup",
-            "lineNumber"
+            "lineNumber",
+            "status"
           ],
           "anyOf": [
             {
@@ -15299,6 +16446,9 @@
         "calendar": {
           "$ref": "#/$defs/AVLayoutCalendar"
         },
+        "chart": {
+          "$ref": "#/$defs/AVLayoutChart"
+        },
         "conditionalColors": {
           "anyOf": [
             {
@@ -15334,6 +16484,9 @@
               }
             ]
           }
+        },
+        "form": {
+          "$ref": "#/$defs/AVLayoutForm"
         },
         "gallery": {
           "$ref": "#/$defs/AVLayoutGallery"
@@ -15444,6 +16597,9 @@
         "table": {
           "$ref": "#/$defs/AVLayoutTable"
         },
+        "timeline": {
+          "$ref": "#/$defs/AVLayoutTimeline"
+        },
         "type": {
           "type": "string",
           "enum": [
@@ -15451,7 +16607,10 @@
             "list",
             "gallery",
             "kanban",
-            "calendar"
+            "calendar",
+            "timeline",
+            "chart",
+            "form"
           ]
         }
       },
@@ -15507,7 +16666,10 @@
             "list",
             "gallery",
             "kanban",
-            "calendar"
+            "calendar",
+            "timeline",
+            "chart",
+            "form"
           ]
         }
       },
@@ -15575,7 +16737,9 @@
             "Ends with",
             "Is between",
             "Is true",
-            "Is false"
+            "Is false",
+            "Is complete",
+            "Is not complete"
           ]
         },
         "quantifier": {
@@ -15692,7 +16856,9 @@
             "Ends with",
             "Is between",
             "Is true",
-            "Is false"
+            "Is false",
+            "Is complete",
+            "Is not complete"
           ],
           "anyOf": [
             {
@@ -23349,6 +24515,16 @@
           "type": "string"
         },
         "calendarDate": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "calendarEndDate": {
           "anyOf": [
             {
               "type": "integer"
@@ -38172,6 +39348,91 @@
       ],
       "additionalProperties": false
     },
+    "NotebookPINMinutesRequestInput": {
+      "type": "object",
+      "properties": {
+        "minutes": {
+          "type": "integer"
+        },
+        "notebook": {
+          "type": "string"
+        },
+        "pin": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "minutes",
+        "notebook",
+        "pin"
+      ],
+      "additionalProperties": false
+    },
+    "NotebookPINRequestInput": {
+      "type": "object",
+      "properties": {
+        "notebook": {
+          "type": "string"
+        },
+        "pin": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "notebook",
+        "pin"
+      ],
+      "additionalProperties": false
+    },
+    "NotebookPINState": {
+      "type": "object",
+      "properties": {
+        "locked": {
+          "type": "boolean"
+        },
+        "notebook": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "locked",
+        "notebook"
+      ],
+      "additionalProperties": false
+    },
+    "NotebookPINStatusData": {
+      "type": "object",
+      "properties": {
+        "minutes": {
+          "type": "integer"
+        },
+        "notebooks": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/NotebookPINState"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "minutes",
+        "notebooks"
+      ],
+      "additionalProperties": false
+    },
     "NotebookPasswordRequestInput": {
       "type": "object",
       "properties": {
@@ -46656,6 +47917,25 @@
       "required": [
         "icon",
         "notebook"
+      ],
+      "additionalProperties": false
+    },
+    "SetNotebookPINRequestInput": {
+      "type": "object",
+      "properties": {
+        "currentPIN": {
+          "type": "string"
+        },
+        "notebook": {
+          "type": "string"
+        },
+        "pin": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "notebook",
+        "pin"
       ],
       "additionalProperties": false
     },
@@ -60474,7 +61754,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -60688,7 +61969,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -60895,7 +62177,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -61102,7 +62385,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -61309,7 +62593,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -61536,7 +62821,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -61763,7 +63049,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -61990,7 +63277,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -62204,7 +63492,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -62428,7 +63717,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -62649,7 +63939,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -62869,7 +64160,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -63083,7 +64375,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -63310,7 +64603,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -63537,7 +64831,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -63757,7 +65052,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -63984,7 +65280,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -64211,7 +65508,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -64425,7 +65723,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -64632,7 +65931,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -64839,7 +66139,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -65053,7 +66354,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -65267,7 +66569,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -65481,7 +66784,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -65695,7 +66999,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -65902,7 +67207,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -66109,7 +67415,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -66323,7 +67630,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -66537,7 +67845,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -66751,7 +68060,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -66965,7 +68275,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -67189,7 +68500,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -67413,7 +68725,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -67620,7 +68933,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -67844,7 +69158,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -68058,7 +69373,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -68272,7 +69588,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -68496,7 +69813,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -68720,7 +70038,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -68934,7 +70253,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -69148,7 +70468,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -69365,7 +70686,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -69579,7 +70901,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -69793,7 +71116,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -70007,7 +71331,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -70221,7 +71546,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -70435,7 +71761,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -70649,7 +71976,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -70863,7 +72191,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -71077,7 +72406,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -71284,7 +72614,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -71498,7 +72829,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -71705,7 +73037,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -71912,7 +73245,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -72126,7 +73460,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -72333,7 +73668,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -72540,7 +73876,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -72747,7 +74084,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -72961,7 +74299,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -73168,7 +74507,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -73392,7 +74732,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -73606,7 +74947,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -73820,7 +75162,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -74034,7 +75377,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -74272,7 +75616,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -74486,7 +75831,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -74693,7 +76039,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -74900,7 +76247,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -75114,7 +76462,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -75328,7 +76677,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -75535,7 +76885,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -75749,7 +77100,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -75963,7 +77315,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -76177,7 +77530,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -76391,7 +77745,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -76598,7 +77953,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -76805,7 +78161,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -77019,7 +78376,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -77226,7 +78584,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -77440,7 +78799,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -77654,7 +79014,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -77868,7 +79229,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -78082,7 +79444,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -78296,7 +79659,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -78510,7 +79874,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -78717,7 +80082,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -78931,7 +80297,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -79138,7 +80505,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -79352,7 +80720,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -79566,7 +80935,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -79780,7 +81150,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -79994,7 +81365,653 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
+              ]
+            },
+            "viewID": {
+              "type": "string"
+            },
+            "viewIDs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "action",
+            "id",
+            "rootID",
+            "parentID",
+            "previousID",
+            "nextID",
+            "blockIDs",
+            "blockID",
+            "deckID",
+            "avID",
+            "srcIDs",
+            "srcs",
+            "isDetached",
+            "name",
+            "type",
+            "format",
+            "keyID",
+            "rowID",
+            "isTwoWay",
+            "backRelationKeyID",
+            "removeDest",
+            "layout",
+            "groupID",
+            "targetGroupID",
+            "viewID",
+            "ignoreDefaultFill",
+            "context",
+            "data",
+            "retData"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "setAttrViewTimeline"
+              ]
+            },
+            "avID": {
+              "type": "string"
+            },
+            "backRelationKeyID": {
+              "type": "string"
+            },
+            "blockID": {
+              "type": "string"
+            },
+            "blockIDs": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "cellUpdates": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/TransactionCellUpdate"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "context": {
+              "$ref": "#/$defs/TransactionContext"
+            },
+            "data": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/AVTimelineSettingsInput"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "deckID": {
+              "type": "string"
+            },
+            "format": {
+              "type": "string"
+            },
+            "groupID": {
+              "type": "string"
+            },
+            "id": {
+              "type": "string"
+            },
+            "ignoreDefaultFill": {
+              "type": "boolean"
+            },
+            "isDetached": {
+              "type": "boolean"
+            },
+            "isTwoWay": {
+              "type": "boolean"
+            },
+            "keyID": {
+              "type": "string"
+            },
+            "layout": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "nextID": {
+              "type": "string"
+            },
+            "parentID": {
+              "type": "string"
+            },
+            "previousID": {
+              "type": "string"
+            },
+            "relationContext": {
+              "$ref": "#/$defs/AVRelationContext"
+            },
+            "removeDest": {
+              "type": "boolean"
+            },
+            "retData": {
+              "type": "null"
+            },
+            "rootID": {
+              "type": "string"
+            },
+            "rowID": {
+              "type": "string"
+            },
+            "srcIDs": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "srcs": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/TransactionSourceFieldsInput"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "targetGroupID": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "",
+                "block",
+                "text",
+                "number",
+                "date",
+                "select",
+                "mSelect",
+                "url",
+                "email",
+                "phone",
+                "location",
+                "mAsset",
+                "template",
+                "created",
+                "updated",
+                "checkbox",
+                "relation",
+                "rollup",
+                "lineNumber",
+                "status"
+              ]
+            },
+            "viewID": {
+              "type": "string"
+            },
+            "viewIDs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "action",
+            "id",
+            "rootID",
+            "parentID",
+            "previousID",
+            "nextID",
+            "blockIDs",
+            "blockID",
+            "deckID",
+            "avID",
+            "srcIDs",
+            "srcs",
+            "isDetached",
+            "name",
+            "type",
+            "format",
+            "keyID",
+            "rowID",
+            "isTwoWay",
+            "backRelationKeyID",
+            "removeDest",
+            "layout",
+            "groupID",
+            "targetGroupID",
+            "viewID",
+            "ignoreDefaultFill",
+            "context",
+            "data",
+            "retData"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "setAttrViewChart"
+              ]
+            },
+            "avID": {
+              "type": "string"
+            },
+            "backRelationKeyID": {
+              "type": "string"
+            },
+            "blockID": {
+              "type": "string"
+            },
+            "blockIDs": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "cellUpdates": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/TransactionCellUpdate"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "context": {
+              "$ref": "#/$defs/TransactionContext"
+            },
+            "data": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/AVChartSettingsInput"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "deckID": {
+              "type": "string"
+            },
+            "format": {
+              "type": "string"
+            },
+            "groupID": {
+              "type": "string"
+            },
+            "id": {
+              "type": "string"
+            },
+            "ignoreDefaultFill": {
+              "type": "boolean"
+            },
+            "isDetached": {
+              "type": "boolean"
+            },
+            "isTwoWay": {
+              "type": "boolean"
+            },
+            "keyID": {
+              "type": "string"
+            },
+            "layout": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "nextID": {
+              "type": "string"
+            },
+            "parentID": {
+              "type": "string"
+            },
+            "previousID": {
+              "type": "string"
+            },
+            "relationContext": {
+              "$ref": "#/$defs/AVRelationContext"
+            },
+            "removeDest": {
+              "type": "boolean"
+            },
+            "retData": {
+              "type": "null"
+            },
+            "rootID": {
+              "type": "string"
+            },
+            "rowID": {
+              "type": "string"
+            },
+            "srcIDs": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "srcs": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/TransactionSourceFieldsInput"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "targetGroupID": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "",
+                "block",
+                "text",
+                "number",
+                "date",
+                "select",
+                "mSelect",
+                "url",
+                "email",
+                "phone",
+                "location",
+                "mAsset",
+                "template",
+                "created",
+                "updated",
+                "checkbox",
+                "relation",
+                "rollup",
+                "lineNumber",
+                "status"
+              ]
+            },
+            "viewID": {
+              "type": "string"
+            },
+            "viewIDs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "action",
+            "id",
+            "rootID",
+            "parentID",
+            "previousID",
+            "nextID",
+            "blockIDs",
+            "blockID",
+            "deckID",
+            "avID",
+            "srcIDs",
+            "srcs",
+            "isDetached",
+            "name",
+            "type",
+            "format",
+            "keyID",
+            "rowID",
+            "isTwoWay",
+            "backRelationKeyID",
+            "removeDest",
+            "layout",
+            "groupID",
+            "targetGroupID",
+            "viewID",
+            "ignoreDefaultFill",
+            "context",
+            "data",
+            "retData"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "setAttrViewForm"
+              ]
+            },
+            "avID": {
+              "type": "string"
+            },
+            "backRelationKeyID": {
+              "type": "string"
+            },
+            "blockID": {
+              "type": "string"
+            },
+            "blockIDs": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "cellUpdates": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/TransactionCellUpdate"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "context": {
+              "$ref": "#/$defs/TransactionContext"
+            },
+            "data": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/AVFormSettingsInput"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "deckID": {
+              "type": "string"
+            },
+            "format": {
+              "type": "string"
+            },
+            "groupID": {
+              "type": "string"
+            },
+            "id": {
+              "type": "string"
+            },
+            "ignoreDefaultFill": {
+              "type": "boolean"
+            },
+            "isDetached": {
+              "type": "boolean"
+            },
+            "isTwoWay": {
+              "type": "boolean"
+            },
+            "keyID": {
+              "type": "string"
+            },
+            "layout": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "nextID": {
+              "type": "string"
+            },
+            "parentID": {
+              "type": "string"
+            },
+            "previousID": {
+              "type": "string"
+            },
+            "relationContext": {
+              "$ref": "#/$defs/AVRelationContext"
+            },
+            "removeDest": {
+              "type": "boolean"
+            },
+            "retData": {
+              "type": "null"
+            },
+            "rootID": {
+              "type": "string"
+            },
+            "rowID": {
+              "type": "string"
+            },
+            "srcIDs": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "srcs": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/TransactionSourceFieldsInput"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "targetGroupID": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "",
+                "block",
+                "text",
+                "number",
+                "date",
+                "select",
+                "mSelect",
+                "url",
+                "email",
+                "phone",
+                "location",
+                "mAsset",
+                "template",
+                "created",
+                "updated",
+                "checkbox",
+                "relation",
+                "rollup",
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -80208,7 +82225,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -80422,7 +82440,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -80636,7 +82655,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -80850,7 +82870,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -81064,7 +83085,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -81278,7 +83300,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -81492,7 +83515,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -81706,7 +83730,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -81920,7 +83945,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -82127,7 +84153,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -82334,7 +84361,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -82541,7 +84569,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -82755,7 +84784,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -82969,7 +84999,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -83183,7 +85214,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -83397,7 +85429,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -83611,7 +85644,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -83825,7 +85859,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -84042,7 +86077,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -84249,7 +86285,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -84456,7 +86493,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -84663,7 +86701,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -84867,7 +86906,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ]
             },
             "viewID": {
@@ -85252,7 +87292,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -85620,7 +87661,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -85981,7 +88023,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -86342,7 +88385,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -86703,7 +88747,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -87084,7 +89129,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -87465,7 +89511,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -87846,7 +89893,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -88214,7 +90262,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -88592,7 +90641,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -88967,7 +91017,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -89341,7 +91392,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -89709,7 +91761,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -90090,7 +92143,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -90471,7 +92525,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -90845,7 +92900,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -91226,7 +93282,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -91607,7 +93664,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -91975,7 +94033,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -92336,7 +94395,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -92697,7 +94757,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -93065,7 +95126,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -93433,7 +95495,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -93801,7 +95864,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -94169,7 +96233,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -94530,7 +96595,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -94891,7 +96957,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -95259,7 +97326,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -95627,7 +97695,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -95995,7 +98064,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -96363,7 +98433,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -96741,7 +98812,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -97119,7 +99191,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -97480,7 +99553,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -97858,7 +99932,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -98226,7 +100301,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -98594,7 +100670,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -98972,7 +101049,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -99350,7 +101428,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -99718,7 +101797,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -100086,7 +102166,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -100457,7 +102538,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -100825,7 +102907,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -101193,7 +103276,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -101561,7 +103645,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -101929,7 +104014,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -102297,7 +104383,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -102665,7 +104752,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -103033,7 +105121,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -103401,7 +105490,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -103762,7 +105852,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -104130,7 +106221,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -104491,7 +106583,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -104852,7 +106945,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -105220,7 +107314,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -105581,7 +107676,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -105942,7 +108038,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -106303,7 +108400,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -106671,7 +108769,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -107032,7 +109131,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -107410,7 +109510,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -107778,7 +109879,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -108146,7 +110248,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -108514,7 +110617,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -108906,7 +111010,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -109274,7 +111379,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -109635,7 +111741,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -109996,7 +112103,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -110364,7 +112472,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -110732,7 +112841,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -111093,7 +113203,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -111461,7 +113572,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -111829,7 +113941,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -112197,7 +114310,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -112565,7 +114679,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -112926,7 +115041,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -113287,7 +115403,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -113655,7 +115772,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -114016,7 +116134,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -114384,7 +116503,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -114752,7 +116872,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -115120,7 +117241,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -115488,7 +117610,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -115856,7 +117979,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -116224,7 +118348,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -116585,7 +118710,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -116953,7 +119079,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -117314,7 +119441,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -117682,7 +119810,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -118050,7 +120179,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -118418,7 +120548,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -118786,7 +120917,1115 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
+              ],
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "viewID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "viewIDs": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "setAttrViewTimeline"
+              ]
+            },
+            "avID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "backRelationKeyID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "blockID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "blockIDs": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "cellUpdates": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/TransactionCellUpdateInput"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "context": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/TransactionContext"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "data": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/AVTimelineSettingsInput"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "deckID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "format": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "groupID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "ignoreDefaultFill": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "isDetached": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "isTwoWay": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "keyID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "layout": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "name": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "nextID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "parentID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "previousID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "relationContext": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/AVRelationContextInput"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "removeDest": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "retData": {
+              "type": "null"
+            },
+            "rootID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "rowID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "srcIDs": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "srcs": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/TransactionSourceFieldsInput"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "targetGroupID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": {
+              "enum": [
+                "",
+                "block",
+                "text",
+                "number",
+                "date",
+                "select",
+                "mSelect",
+                "url",
+                "email",
+                "phone",
+                "location",
+                "mAsset",
+                "template",
+                "created",
+                "updated",
+                "checkbox",
+                "relation",
+                "rollup",
+                "lineNumber",
+                "status"
+              ],
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "viewID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "viewIDs": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "setAttrViewChart"
+              ]
+            },
+            "avID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "backRelationKeyID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "blockID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "blockIDs": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "cellUpdates": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/TransactionCellUpdateInput"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "context": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/TransactionContext"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "data": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/AVChartSettingsInput"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "deckID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "format": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "groupID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "ignoreDefaultFill": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "isDetached": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "isTwoWay": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "keyID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "layout": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "name": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "nextID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "parentID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "previousID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "relationContext": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/AVRelationContextInput"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "removeDest": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "retData": {
+              "type": "null"
+            },
+            "rootID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "rowID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "srcIDs": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "srcs": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/TransactionSourceFieldsInput"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "targetGroupID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": {
+              "enum": [
+                "",
+                "block",
+                "text",
+                "number",
+                "date",
+                "select",
+                "mSelect",
+                "url",
+                "email",
+                "phone",
+                "location",
+                "mAsset",
+                "template",
+                "created",
+                "updated",
+                "checkbox",
+                "relation",
+                "rollup",
+                "lineNumber",
+                "status"
+              ],
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "viewID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "viewIDs": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "setAttrViewForm"
+              ]
+            },
+            "avID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "backRelationKeyID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "blockID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "blockIDs": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "cellUpdates": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/TransactionCellUpdateInput"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "context": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/TransactionContext"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "data": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/AVFormSettingsInput"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "deckID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "format": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "groupID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "ignoreDefaultFill": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "isDetached": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "isTwoWay": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "keyID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "layout": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "name": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "nextID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "parentID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "previousID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "relationContext": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/AVRelationContextInput"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "removeDest": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "retData": {
+              "type": "null"
+            },
+            "rootID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "rowID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "srcIDs": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "srcs": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/TransactionSourceFieldsInput"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "targetGroupID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": {
+              "enum": [
+                "",
+                "block",
+                "text",
+                "number",
+                "date",
+                "select",
+                "mSelect",
+                "url",
+                "email",
+                "phone",
+                "location",
+                "mAsset",
+                "template",
+                "created",
+                "updated",
+                "checkbox",
+                "relation",
+                "rollup",
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -119154,7 +122393,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -119522,7 +122762,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -119890,7 +123131,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -120258,7 +123500,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -120626,7 +123869,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -120994,7 +124238,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -121362,7 +124607,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -121730,7 +124976,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -122098,7 +125345,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -122459,7 +125707,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -122820,7 +126069,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -123181,7 +126431,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -123549,7 +126800,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -123917,7 +127169,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -124285,7 +127538,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -124653,7 +127907,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -125021,7 +128276,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -125389,7 +128645,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -125760,7 +129017,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -126121,7 +129379,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -126482,7 +129741,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -126843,7 +130103,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -127201,7 +130462,8 @@
                 "checkbox",
                 "relation",
                 "rollup",
-                "lineNumber"
+                "lineNumber",
+                "status"
               ],
               "anyOf": [
                 {
@@ -127883,6 +131145,9 @@
           "setAttrViewCardSize",
           "setAttrViewCardWidth",
           "setAttrViewCalendar",
+          "setAttrViewTimeline",
+          "setAttrViewChart",
+          "setAttrViewForm",
           "setAttrViewCardLayout",
           "setAttrViewColFullRow",
           "setAttrViewFitImage",
@@ -168798,6 +172063,85 @@
     },
     {
       "method": "POST",
+      "path": "/api/notebook/getNotebookPINStatus",
+      "handler": "getNotebookPINStatus",
+      "authorization": [
+        "authenticated",
+        "admin"
+      ],
+      "body": "none",
+      "request": {
+        "$ref": "#/$defs/EmptyRequestInput"
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  0
+                ]
+              },
+              "data": {
+                "$ref": "#/$defs/NotebookPINStatusData"
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  -1
+                ]
+              },
+              "data": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "closeTimeout": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "closeTimeout"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
       "path": "/api/notebook/importNotebookArchive",
       "handler": "importNotebookArchive",
       "authorization": [
@@ -169044,6 +172388,85 @@
         "authenticated",
         "admin",
         "writable"
+      ],
+      "body": "json",
+      "request": {
+        "$ref": "#/$defs/NotebookIDRequestInput"
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  0
+                ]
+              },
+              "data": {
+                "type": "null"
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  -1
+                ]
+              },
+              "data": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "closeTimeout": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "closeTimeout"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/notebook/lockNotebookPIN",
+      "handler": "lockNotebookPIN",
+      "authorization": [
+        "authenticated",
+        "admin"
       ],
       "body": "json",
       "request": {
@@ -169373,6 +172796,86 @@
       "body": "json",
       "request": {
         "$ref": "#/$defs/NotebookIDRequestInput"
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  0
+                ]
+              },
+              "data": {
+                "type": "null"
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  -1
+                ]
+              },
+              "data": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "closeTimeout": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "closeTimeout"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/notebook/removeNotebookPIN",
+      "handler": "removeNotebookPIN",
+      "authorization": [
+        "authenticated",
+        "admin",
+        "writable"
+      ],
+      "body": "json",
+      "request": {
+        "$ref": "#/$defs/NotebookPINRequestInput"
       },
       "response": {
         "anyOf": [
@@ -169947,6 +173450,166 @@
     },
     {
       "method": "POST",
+      "path": "/api/notebook/setNotebookPIN",
+      "handler": "setNotebookPIN",
+      "authorization": [
+        "authenticated",
+        "admin",
+        "writable"
+      ],
+      "body": "json",
+      "request": {
+        "$ref": "#/$defs/SetNotebookPINRequestInput"
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  0
+                ]
+              },
+              "data": {
+                "type": "null"
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  -1
+                ]
+              },
+              "data": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "closeTimeout": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "closeTimeout"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/notebook/setNotebookPINMinutes",
+      "handler": "setNotebookPINMinutes",
+      "authorization": [
+        "authenticated",
+        "admin",
+        "writable"
+      ],
+      "body": "json",
+      "request": {
+        "$ref": "#/$defs/NotebookPINMinutesRequestInput"
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  0
+                ]
+              },
+              "data": {
+                "type": "null"
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  -1
+                ]
+              },
+              "data": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "closeTimeout": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "closeTimeout"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
       "path": "/api/notebook/touchEncryptedNotebooks",
       "handler": "touchEncryptedNotebooks",
       "authorization": [
@@ -169956,6 +173619,85 @@
       "body": "none",
       "request": {
         "$ref": "#/$defs/EmptyRequestInput"
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  0
+                ]
+              },
+              "data": {
+                "type": "null"
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  -1
+                ]
+              },
+              "data": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "closeTimeout": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "closeTimeout"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/notebook/touchNotebookPIN",
+      "handler": "touchNotebookPIN",
+      "authorization": [
+        "authenticated",
+        "admin"
+      ],
+      "body": "json",
+      "request": {
+        "$ref": "#/$defs/NotebookIDRequestInput"
       },
       "response": {
         "anyOf": [
@@ -170115,6 +173857,85 @@
       "body": "json",
       "request": {
         "$ref": "#/$defs/UnlockNotebookRequestInput"
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  0
+                ]
+              },
+              "data": {
+                "type": "null"
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  -1
+                ]
+              },
+              "data": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "closeTimeout": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "closeTimeout"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/notebook/unlockNotebookPIN",
+      "handler": "unlockNotebookPIN",
+      "authorization": [
+        "authenticated",
+        "admin"
+      ],
+      "body": "json",
+      "request": {
+        "$ref": "#/$defs/NotebookPINRequestInput"
       },
       "response": {
         "anyOf": [
