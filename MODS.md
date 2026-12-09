@@ -74,3 +74,7 @@ Changes on top of the release:
   pairs with the meeting PC (the worker in the private meeting-test project), downloads the my-siyuan-mods plugin
   from it, turns plugins on and reloads; my-siyuan-mods then keeps itself up to date from the meeting PC.
   Code: kernel/model/mods_bundled_plugins.go, loadPetals in kernel/model/plugin.go, app/electron-builder.yml.
+- Sync to your own storage without an account: WebDAV, S3 and local-folder sync work without signing in to a SiYuan
+  account or buying its licence (`canSyncToOwnStorage`, `syncNeedsAccount` in kernel/model/mods_own_sync.go; the
+  frontend's `isPaidUser` in app/src/util/needSubscribe.ts). SiYuan's own cloud still needs its subscription. The
+  meeting worker serves such a WebDAV storage on the meeting PC, and my-siyuan-mods sets paired PCs up to sync through it.

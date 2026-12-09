@@ -1596,7 +1596,7 @@ func DownloadCloudSnapshot(tag, id string) (err error) {
 			return
 		}
 	case conf.ProviderWebDAV, conf.ProviderS3, conf.ProviderLocal:
-		if !IsPaidUser() {
+		if !canSyncToOwnStorage() {
 			util.PushErrMsg(Conf.Language(214), 5000)
 			return
 		}
@@ -1644,7 +1644,7 @@ func UploadCloudSnapshot(tag, id string) (err error) {
 			return
 		}
 	case conf.ProviderWebDAV, conf.ProviderS3, conf.ProviderLocal:
-		if !IsPaidUser() {
+		if !canSyncToOwnStorage() {
 			util.PushErrMsg(Conf.Language(214), 5000)
 			return
 		}
@@ -1699,7 +1699,7 @@ func RemoveCloudRepoTag(tag string) (err error) {
 			return
 		}
 	case conf.ProviderWebDAV, conf.ProviderS3, conf.ProviderLocal:
-		if !IsPaidUser() {
+		if !canSyncToOwnStorage() {
 			util.PushErrMsg(Conf.Language(214), 5000)
 			return
 		}
@@ -1735,7 +1735,7 @@ func GetCloudRepoTagSnapshots() (ret []*dejavu.Log, err error) {
 			return
 		}
 	case conf.ProviderWebDAV, conf.ProviderS3, conf.ProviderLocal:
-		if !IsPaidUser() {
+		if !canSyncToOwnStorage() {
 			util.PushErrMsg(Conf.Language(214), 5000)
 			return
 		}
@@ -1779,7 +1779,7 @@ func GetCloudRepoSnapshotsByTime(page int, startTime, endTime int64) (ret []*dej
 			return
 		}
 	case conf.ProviderWebDAV, conf.ProviderS3, conf.ProviderLocal:
-		if !IsPaidUser() {
+		if !canSyncToOwnStorage() {
 			util.PushErrMsg(Conf.Language(214), 5000)
 			return
 		}

@@ -17,8 +17,6 @@ export const needSubscribe = (tip = window.siyuan.languages._kernel[29]) => {
 };
 
 /**
- * 判断是否可以使用第三方同步
+ * 判断是否可以使用第三方同步。mods：同步到自己的存储（WebDAV、S3、本地文件夹）不要求登录或付费
  */
-export const isPaidUser = () => {
-    return window.siyuan.user && (0 === window.siyuan.user.userSiYuanSubscriptionStatus || 1 === window.siyuan.user.userSiYuanOneTimePayStatus);
-};
+export const isPaidUser = () => true;

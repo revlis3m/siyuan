@@ -473,7 +473,7 @@ func syncAdmission(boot, exit, byHand bool) (bool, string) {
 		}
 		return false, ""
 	}
-	if nil == Conf.GetUser() {
+	if nil == Conf.GetUser() && syncNeedsAccount(confSyncReadSnapshot.Provider) {
 		return false, ""
 	}
 
@@ -484,7 +484,7 @@ func syncAdmission(boot, exit, byHand bool) (bool, string) {
 			return false, ""
 		}
 	case conf.ProviderWebDAV, conf.ProviderS3, conf.ProviderLocal:
-		if !IsPaidUser() {
+		if !canSyncToOwnStorage() {
 			UpdateSyncConf(func(s *conf.Sync) { s.Enabled = false })
 			return false, ""
 		}

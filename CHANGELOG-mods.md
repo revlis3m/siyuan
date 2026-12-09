@@ -6,6 +6,10 @@ What each mod does in detail is in [MODS.md](MODS.md).
 
 ## 3.8.12
 
+### mods.30 — 2026-12-10
+- Sync to your own storage (WebDAV, S3 or a folder) works without a SiYuan account or licence. SiYuan's own cloud
+  still needs its subscription.
+
 ### mods.29 — 2026-12-09
 - Windows app: comes with the "Meeting PC connector" plugin. On a work PC, it connects SiYuan to the meeting PC
   with the pairing code and installs the meeting tools from it, so the installer is all that PC needs.
