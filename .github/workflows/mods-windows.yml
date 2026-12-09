@@ -1,0 +1,61 @@
+# revlis3m mods: builds the Windows installer (siyuan-<version>-win.exe) of branch "mods" with SiYuan's own
+# desktop packaging (desktop-build.yml, the same steps as an official release, without the end-to-end tests and
+# without code signing) and publishes it as release "mods-windows".
+name: Mods Windows installer
+
+on:
+  push:
+    branches: [mods]
+    paths: ['app/**', 'kernel/**', '.github/workflows/mods-windows.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mods-windows
+  cancel-in-progress: true
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      packageManager: ${{ steps.pm.outputs.value }}
+      version: ${{ steps.pm.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: pm
+        run: |
+          echo "value=$(jq -r .packageManager app/package.json)" >> "$GITHUB_OUTPUT"
+          echo "version=$(jq -r .version app/package.json)" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: prepare
+    uses: ./.github/workflows/desktop-build.yml
+    with:
+      config: >-
+        {"os":"windows-latest","name":"windows build win.exe","kernel_path":"../app/kernel/SiYuan-Kernel.exe","build_args_prefix":"-s -w -X","build_args_suffix":"Mode=prod","electron_args":"dist","goos":"windows","gobin":"bin","goarch":"amd64","suffix":"win.exe","e2e_shards":""}
+      packageManager: ${{ needs.prepare.outputs.packageManager }}
+
+  publish:
+    needs: [prepare, build]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: siyuan-win.exe
+          path: dist
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.prepare.outputs.version }}
+        run: |
+          ls -la dist
+          out="siyuan-${VERSION}-mods-win.exe"
+          mv dist/siyuan-*-win.exe "$out"
+          sha256sum "$out" > "$out.sha256"
+          notes="Windows installer of branch mods at ${GITHUB_SHA::7} (SiYuan ${VERSION} + revlis3m mods). Not code-signed: Windows SmartScreen asks once (More info > Run anyway)."
+          gh release view mods-windows >/dev/null 2>&1 || gh release create mods-windows --prerelease --target mods --title "mods Windows installer" --notes "$notes"
+          gh release edit mods-windows --notes "$notes"
+          gh release upload mods-windows "$out" "$out.sha256" --clobber
