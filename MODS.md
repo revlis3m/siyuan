@@ -67,3 +67,10 @@ Changes on top of the release:
   The my-siyuan-mods plugin records it with the microphone (stereo: mic left, call right) and drops the screen track.
   Refused for web content shown inside SiYuan, for screen-only requests and on other systems.
   Code: app/electron/startup/systemAudioCapture.ts (installed on the default session in bootstrap.ts).
+- Bundled plugins (Windows installer): `app/bundled-plugins/<name>/` ships in the installer's resources. On the
+  first plugin read after start, the kernel copies each one into the workspace when it is missing or older there, and
+  adds it enabled to petals.json once (a user's later disabling stays). Bundled plugins load even before plugins are
+  trusted (not when plugins are turned off). The only one is `meeting-connect`: on a PC without the meeting tools, it
+  pairs with the meeting PC (the worker in the private meeting-test project), downloads the my-siyuan-mods plugin
+  from it, turns plugins on and reloads; my-siyuan-mods then keeps itself up to date from the meeting PC.
+  Code: kernel/model/mods_bundled_plugins.go, loadPetals in kernel/model/plugin.go, app/electron-builder.yml.

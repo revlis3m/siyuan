@@ -1,0 +1,14 @@
+{
+  "name": "meeting-connect",
+  "author": "revlis3m",
+  "url": "https://github.com/revlis3m/siyuan",
+  "version": "1.0.0",
+  "minAppVersion": "3.8.12",
+  "backends": ["all"],
+  "frontends": ["desktop"],
+  "displayName": { "default": "Meeting PC connector" },
+  "description": { "default": "Connects this SiYuan to your meeting PC (the PC with the GPU) and installs your meeting tools from it." },
+  "readme": { "default": "README.md" },
+  "funding": {},
+  "keywords": ["meetings"]
+}

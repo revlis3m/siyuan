@@ -233,7 +233,10 @@ func LoadSettingsWindowPetals(frontend string, isPublish bool, names []string) (
 func loadPetals(frontend string, isPublish, isKernel bool, names []string) (ret []*Petal) {
 	ret = []*Petal{}
 
-	if !IsPetalsEnabled() {
+	// mods：未确认集市信任时仍加载安装包附带的插件，用于连接会议电脑
+	confBazaar := Conf.Bazaar.Load()
+	onlyBundled := !petalsEnabled(confBazaar)
+	if onlyBundled && confBazaar.PetalDisabled {
 		return
 	}
 	if names != nil && len(names) == 0 {
@@ -247,6 +250,9 @@ func loadPetals(frontend string, isPublish, isKernel bool, names []string) (ret 
 	var petalNames []string
 	petals := getPetals()
 	for _, petal := range petals {
+		if onlyBundled && !isBundledPlugin(petal.Name) {
+			continue
+		}
 		if names != nil {
 			if _, ok := selected[petal.Name]; !ok {
 				continue
@@ -449,6 +455,7 @@ func getPetals0() (ret []*Petal) {
 		logging.LogErrorf("create petal dir [%s] failed: %s", petalDir, err)
 		return
 	}
+	bundledPluginsOnce.Do(installBundledPlugins)
 
 	confPath := filepath.Join(petalDir, "petals.json")
 	if !filelock.IsExist(confPath) {
