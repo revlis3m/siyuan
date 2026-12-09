@@ -1,11 +1,12 @@
 # revlis3m mods: builds the Windows installer (siyuan-<version>-win.exe) of branch "mods" with SiYuan's own
 # desktop packaging (desktop-build.yml, the same steps as an official release, without the end-to-end tests and
-# without code signing) and publishes it as release "mods-windows".
+# without code signing) and publishes it as release "mods-windows". Branches mods-check-<name> only build it
+# (workflow artifact siyuan-win.exe).
 name: Mods Windows installer
 
 on:
   push:
-    branches: [mods]
+    branches: [mods, 'mods-check-*']
     paths: ['app/**', 'kernel/**', '.github/workflows/mods-windows.yml']
   workflow_dispatch:
 
@@ -39,6 +40,7 @@ jobs:
 
   publish:
     needs: [prepare, build]
+    if: github.ref == 'refs/heads/mods'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4

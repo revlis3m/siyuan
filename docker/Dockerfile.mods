@@ -2,7 +2,7 @@
 # revlis3m mods: rebuilds only SiYuan's editor (app/) and server (kernel/) from this branch and lays them
 # over the official image of the same release, which keeps its OCR runtime (slow to build) unchanged.
 # The editor and server build steps are those of the upstream Dockerfile.
-ARG BASE_IMAGE=b3log/siyuan:v3.8.9
+ARG BASE_IMAGE=b3log/siyuan:v3.8.12
 ARG GO_IMAGE=golang:1.26-alpine@sha256:9ce231b28998b32e116927c61aa5c406183061d4f3f2d61b292c88e7f6bdf7ca
 
 FROM --platform=$BUILDPLATFORM node:22@sha256:0e5f906573693feaa1e21057ebdcfdb5bd5021f050b2dc7c9deceb629c7da2a8 AS node-build

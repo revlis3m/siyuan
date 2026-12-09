@@ -4,6 +4,15 @@ One entry per published image `ghcr.io/revlis3m/siyuan:<release>-mods.<n>`. Newe
 Numbers that are missing (2, 3, 8, 10, 17, 20) were builds that failed or were cancelled: no image exists for them.
 What each mod does in detail is in [MODS.md](MODS.md).
 
+## 3.8.12
+
+### mods.23 — 2026-12-09
+- Based on SiYuan 3.8.12 (was 3.8.9). Every mod is kept.
+- Import data works again for notebooks without encryption (fixed in SiYuan 3.8.12).
+- Creating a page through the API in encrypted notebooks: SiYuan 3.8.12 has the same fix, the mods one is dropped.
+- Database recovery (new in 3.8.12) accepts timeline, chart and form views.
+- Build: Windows installer siyuan-<release>-mods-win.exe, release `mods-windows`.
+
 ## 3.8.9
 
 ### mods.22 — 2026-11-12

@@ -1,9 +1,10 @@
 # revlis3m mods: builds ghcr.io/<owner>/siyuan:<release>-mods.<run> from branch "mods".
+# Branches mods-check-<name> run the same checks and image test without publishing.
 name: Mods image
 
 on:
   push:
-    branches: [mods]
+    branches: [mods, 'mods-check-*']
     paths: ['app/**', 'kernel/**', 'mods-tests/**', 'scripts/prepare-ocr.py', 'scripts/ocr-assets.json', 'docker/Dockerfile.mods', '.github/workflows/mods-image.yml']
   workflow_dispatch:
 
@@ -115,6 +116,7 @@ jobs:
         if: failure()
         run: docker logs --tail 120 candidate || true
       - name: Publish
+        if: github.ref == 'refs/heads/mods'
         uses: docker/build-push-action@v6
         with:
           context: .
@@ -126,4 +128,5 @@ jobs:
             ${{ steps.meta.outputs.image }}:${{ steps.meta.outputs.latest }}
           cache-from: type=gha
       - name: Summary
+        if: github.ref == 'refs/heads/mods'
         run: echo "Built ${{ steps.meta.outputs.image }}:${{ steps.meta.outputs.tag }}" >> "$GITHUB_STEP_SUMMARY"

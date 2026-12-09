@@ -8,7 +8,10 @@ What changed in each image: [CHANGELOG-mods.md](CHANGELOG-mods.md). Every change
 Every push that changes app/ or kernel/ also builds the Windows installer `siyuan-<release>-mods-win.exe` (workflow
 "Mods Windows installer", SiYuan's own desktop packaging, not code-signed) and publishes it as release `mods-windows`.
 
-Updating to a new SiYuan release: rebase `mods` onto the new release tag, bump BASE_IMAGE, push.
+Updating to a new SiYuan release: merge the new release tag into `mods` (3.8.12 was merged this way: one conflict pass
+instead of replaying every commit), bump BASE_IMAGE, push. After a merge, look for new places that list database
+layouts (`LayoutTypeCalendar` without `LayoutTypeTimeline`) and add timeline, chart and form there; regenerate the API
+files with branch `mods-apigen-<name>`.
 
 Changes on top of the release:
 - Status property type (Notion-like): options in To-do / In progress / Complete groups, "is complete"
@@ -34,8 +37,6 @@ Changes on top of the release:
   Every marked notebook starts masked when the app loads; the eye button in the editor toolbar reveals it until the
   next load. The block being edited stays visible. Marked notebooks are kept in local storage `local-mask-notebooks`.
   Code: app/src/protyle/util/maskAmounts.ts, maskAmountsText.ts.
-- Fix: creating a document with markdown no longer adds an empty `tags` attribute, which encrypted notebooks refused
-  (`/api/filetree/createDocWithMd` failed with error 390 in encrypted notebooks).
 - Notebook PIN lock: notebook menu → "Lock with PIN…". A locked notebook is a closed notebook that the kernel only
   opens after `/api/notebook/unlockNotebookPIN` (model.Mount refuses it otherwise), so it is out of the tree, search,
   backlinks and embeds. Privacy lock only, files are not encrypted.
