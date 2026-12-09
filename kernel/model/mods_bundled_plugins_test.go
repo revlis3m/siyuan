@@ -28,14 +28,15 @@ func writeTestPlugin(t *testing.T, dir, version, js string) {
 }
 
 func TestBundledPluginInstallAndUntrustedLoad(t *testing.T) {
-	originalConf, originalDataDir, originalWorkingDir := Conf, util.DataDir, util.WorkingDir
+	originalConf, originalDataDir, originalWorkingDir, originalContainer := Conf, util.DataDir, util.WorkingDir, util.Container
+	util.Container = util.ContainerStd
 	Conf = NewAppConf()
 	Conf.Sync.Store(conf.NewSync())
 	Conf.Bazaar.Store(&conf.Bazaar{Trust: false})
 	util.DataDir = t.TempDir()
 	util.WorkingDir = t.TempDir()
 	t.Cleanup(func() {
-		Conf, util.DataDir, util.WorkingDir = originalConf, originalDataDir, originalWorkingDir
+		Conf, util.DataDir, util.WorkingDir, util.Container = originalConf, originalDataDir, originalWorkingDir, originalContainer
 	})
 
 	writeTestPlugin(t, filepath.Join(util.WorkingDir, "bundled-plugins", "connector"), "1.0.0", "module.exports = 1")
