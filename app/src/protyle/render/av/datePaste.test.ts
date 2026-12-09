@@ -8,6 +8,7 @@ import {cloneAVCellValueSnapshot, createAVCellUpdateOperation, genEmptyAVCellVal
 import {rebindAVCellValue} from "./dragFillValue";
 import {formatDateValue, parseDateValue} from "./dateFormat";
 import type {IAVSelectedCell} from "./selectionState";
+import {getAVRelationHost} from "./host";
 
 const isCellUpdate = (operation: IOperation): operation is Extract<IOperation, {action: "updateAttrViewCell"}> =>
     operation.action === "updateAttrViewCell";
@@ -22,7 +23,7 @@ test("date paste preserves stored values on invalid text and supports explicit c
     runInNewContext(transpileModule(fragment, {compilerOptions: {
         module: ModuleKind.CommonJS, target: ScriptTarget.ES2021,
     }}).outputText, {exports, isAVDateType, isAVReadonlyType, isAVSelectType, isAVSingleSelectType, isAVTextType, cloneAVCellValueSnapshot, createAVCellUpdateOperation,
-        genEmptyAVCellValue, rebindAVCellValue, formatDateValue, parseDateValue,
+        genEmptyAVCellValue, rebindAVCellValue, formatDateValue, parseDateValue, getAVRelationHost,
         getAVBatchEditMode: () => "replace", getCellValueText: () => "stored date",
         objEquals: (first: unknown, second: unknown) => JSON.stringify(first) === JSON.stringify(second)});
     const stored: IAVCellValue = {id: "date-value", keyID: "birthday", blockID: "row", type: "date",
@@ -38,6 +39,20 @@ test("date paste preserves stored values on invalid text and supports explicit c
         return exports.updateCellsValue({} as IProtyle, block, value, undefined, [column], undefined,
             true, false, false, [selected], false);
     };
+    window.siyuan.languages = JSON.parse(readFileSync("appearance/langs/tr.json", "utf8"));
+    window.siyuan.config = {lang: "tr"} as typeof window.siyuan.config;
+    for (const text of ["12 EKIM 2024", "12 EKİM 2024", "12 MAYIS 2024", "12 Mayıs 2024"]) {
+        const operations = await paste(text, "full");
+        assert.equal(operations.doOperations.length, 1, text);
+        assert.equal(operations.undoOperations.find(isCellUpdate).data.date.content, stored.date.content);
+        assert.equal(JSON.stringify(stored), snapshot);
+    }
+    const invalid = await paste("32 EKIM 2024", "full");
+    assert.equal(invalid.doOperations.length, 0);
+    assert.equal(invalid.undoOperations.length, 0);
+    assert.equal(JSON.stringify(stored), snapshot);
+    window.siyuan.languages = JSON.parse(readFileSync("appearance/langs/en.json", "utf8"));
+    window.siyuan.config.lang = "en_US";
     for (const format of ["full", "lunar"] as TAVDateFormat[]) {
         for (const text of ["not a date", "2025-02-30", "Chinese lunar 2026, Leap Month 6, day 1",
             "2025-07-25 → invalid end"]) {

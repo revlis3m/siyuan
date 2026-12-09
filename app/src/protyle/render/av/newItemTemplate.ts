@@ -1,14 +1,15 @@
 import {isAVNewItemTemplateType, isAVSelectType} from "./capabilities";
-import {bindFieldLunarDates, genFieldValue, getValueInputHTML, openFieldSelectMenu, getRelationOptions, renderRelationFieldValue, openFieldRelationMenu, openFieldLocationEditor} from "./fieldValueEditor";
+import {bindFieldDates, genFieldValue, getValueInputHTML, openFieldSelectMenu, getRelationOptions, renderRelationFieldValue, openFieldRelationMenu, openFieldLocationEditor} from "./fieldValueEditor";
 import {isAVLocationEmpty} from "./locationValue";
 import {getCalendarCreationDate} from "./calendar/state";
 import {Constants} from "../../../constants";
-import {Dialog} from "../../../dialog";
+import {AdaptiveDialog} from "../../../dialog/adaptiveDialog";
 import {showMessage} from "../../../dialog/message";
 import {Menu} from "../../../plugin/Menu";
 import {MenuItem} from "../../../menus/Menu";
 import {escapeAttr, escapeHtml} from "../../../util/escape";
-import {fetchPost} from "../../../util/fetch";
+import {fetchPost, fetchSyncPost} from "../../../util/fetch";
+import {fetchWithDocumentSelection} from "../../../util/documentSelectionRequest";
 import {transaction} from "../../wysiwyg/transaction";
 import {avRender} from "./render";
 import {getFieldsByData} from "./view";
@@ -19,10 +20,6 @@ import {upDownHint} from "../../../util/upDownHint";
 import {hasClosestByClassName} from "../../util/hasClosest";
 import {isMobile} from "../../../util/functions";
 import {openDatabaseRowByData} from "./openDatabaseRow";
-/// #if MOBILE
-import {activeBlur} from "../../../mobile/util/keyboardToolbar";
-import {bindBottomSheetDialog} from "../../../mobile/util/bindBottomSheetDialog";
-/// #endif
 
 interface ICreatePosition {
     calendarDate?: number;
@@ -208,10 +205,11 @@ const collectTemplate = (root: HTMLElement, itemTemplate: IAVNewItemTemplate, fi
     itemTemplate.name = (root.querySelector('[data-role="template-name"]') as HTMLInputElement).value.trim();
     itemTemplate.targetType = (root.querySelector('[data-role="target-type"]') as HTMLSelectElement).value as TAVNewItemTarget;
     itemTemplate.icon = (root.querySelector('[data-role="template-icon"]') as HTMLElement).dataset.value || "";
-    const openAfterCreate = root.querySelector<HTMLInputElement>('[data-role="open-after-create"]');
+    const openAfterCreate = root.querySelector<HTMLSelectElement>('[data-role="open-after-create"]');
     // 编辑旧模板的其他配置时保留缺省值，避免改变其在日历和其他视图中的既有行为。
     if (itemTemplate.openAfterCreate !== undefined || openAfterCreate.dataset.changed === "true") {
-        itemTemplate.openAfterCreate = openAfterCreate.checked;
+        itemTemplate.openAfterCreate = openAfterCreate.value !== "none";
+        itemTemplate.openInCurrentTab = openAfterCreate.value === "current";
     }
     itemTemplate.primaryKeyTemplate = (root.querySelector('[data-role="primary-key"]') as HTMLInputElement).value;
     itemTemplate.contentTemplatePath = (root.querySelector('[data-role="content-template"]') as HTMLElement).dataset.value || "";
@@ -285,7 +283,11 @@ const getEditorHTML = (itemTemplate: IAVNewItemTemplate, primaryKey: IAVColumn |
     <div class="custom-attr">
         <div class="block__icons av__row">
             <div class="block__logo block__logo--icon ariaLabel" data-position="parentE" aria-label="${escapeAttr(window.siyuan.languages.newItemTemplateOpenAfterCreate)}"><svg class="block__logoicon"><use xlink:href="#iconOpen"></use></svg><span>${window.siyuan.languages.newItemTemplateOpenAfterCreate}</span></div>
-            <div class="fn__flex custom-attr__avvalue av__template-switch" style="align-items:center;justify-content:flex-end"><input class="b3-switch" data-role="open-after-create" type="checkbox" aria-label="${escapeAttr(window.siyuan.languages.newItemTemplateOpenAfterCreate)}"${(itemTemplate.openAfterCreate ?? isCalendar) ? " checked" : ""}></div>
+            <div class="fn__flex-1 custom-attr__avvalue"><select class="b3-select fn__block" data-role="open-after-create" aria-label="${escapeAttr(window.siyuan.languages.newItemTemplateOpenAfterCreate)}">
+                <option value="none"${!(itemTemplate.openAfterCreate ?? isCalendar) ? " selected" : ""}>${window.siyuan.languages.newItemTemplateNoOpen}</option>
+                <option value="current"${(itemTemplate.openAfterCreate ?? isCalendar) && itemTemplate.openInCurrentTab ? " selected" : ""}>${window.siyuan.languages.openBy}</option>
+                <option value="right"${(itemTemplate.openAfterCreate ?? isCalendar) && !itemTemplate.openInCurrentTab ? " selected" : ""}>${window.siyuan.languages.splitLR}</option>
+            </select></div>
         </div>
     </div>
     <div data-role="document-options" class="${isDocument ? "" : "fn__none"}">
@@ -341,7 +343,7 @@ export const openNewItemTemplateDialog = (options: {
         selectedIndex = 0;
     }
     let defaultTemplateID = options.data.defaultTemplateID || "";
-    const dialog = new Dialog({
+    const dialog = new AdaptiveDialog({
         title: isMobile() ? undefined : window.siyuan.languages.itemTemplate,
         width: isMobile() ? "100vw" : "820px",
         height: isMobile() ? "60vh" : "70vh",
@@ -354,40 +356,29 @@ export const openNewItemTemplateDialog = (options: {
     </div>
     <div class="b3-dialog__action"><button class="b3-button b3-button--cancel" data-role="cancel">${window.siyuan.languages.cancel}</button><div class="fn__space"></div><button class="b3-button b3-button--text" data-role="confirm">${window.siyuan.languages.confirm}</button></div>
 </div>`,
-        destroyCallback: () => {
-            /// #if MOBILE
-            disposeSheet();
-            /// #endif
-        },
     });
-    /// #if MOBILE
-    const destroyDialog = dialog.destroy.bind(dialog);
-    dialog.destroy = (destroyOptions?: IObject) => {
-        if (dialog.element.contains(document.activeElement)) {
-            activeBlur(true);
-        }
-        destroyDialog(destroyOptions);
-    };
-    const disposeSheet = bindBottomSheetDialog(dialog, async () => dialog.destroy());
-    /// #endif
     const root = dialog.element;
     const listElement = root.querySelector('[data-role="template-list"]') as HTMLElement;
     const hostElement = root.querySelector('[data-role="editor-host"]') as HTMLElement;
     const warnedUnavailableNotebooks = new Set<string>();
 
+    let fieldDates: ReturnType<typeof bindFieldDates>;
     const collectCurrent = () => {
         const editor = root.querySelector('[data-role="template-editor"]') as HTMLElement;
         if (!editor || selectedIndex < 0) {
             return;
         }
+        if (!fieldDates?.submit()) { return false; }
         collectTemplate(editor, templates[selectedIndex], fields);
+        return true;
     };
 
     const render = () => {
         listElement.innerHTML = `<li class="b3-list-item" data-role="add-template"><svg class="b3-list-item__graphic"><use xlink:href="#iconAdd"></use></svg><span class="b3-list-item__text">${window.siyuan.languages.newTemplate}</span></li><li class="b3-menu__separator"></li>` +
             templates.map((item, index) => `<li class="b3-list-item b3-list-item--hide-action${index === selectedIndex ? " b3-list-item--focus" : ""}" data-index="${index}" draggable="true"><svg class="b3-list-item__graphic fn__grab"><use xlink:href="#iconDrag"></use></svg><span class="b3-list-item__text">${escapeHtml(item.name)}</span>${item.id === defaultTemplateID ? `<span class="b3-list-item__meta">${window.siyuan.languages.default}</span>` : ""}<span class="b3-list-item__action ariaLabel" data-menu="true" data-position="4west" data-role="template-action" aria-label="${window.siyuan.languages.more}"><svg><use xlink:href="#iconMore"></use></svg></span></li>`).join("");
+        fieldDates?.destroy();
         hostElement.innerHTML = selectedIndex < 0 ? "" : getEditorHTML(templates[selectedIndex], primaryKey, fields, options.protyle.notebookId, ["calendar", "timeline"].includes(options.blockElement.dataset.avType));
-        hostElement.querySelector<HTMLInputElement>('[data-role="open-after-create"]')?.addEventListener("change", event => {
+        hostElement.querySelector<HTMLSelectElement>('[data-role="open-after-create"]')?.addEventListener("change", event => {
             (event.currentTarget as HTMLElement).dataset.changed = "true";
         });
         const target = hostElement.querySelector('[data-role="target-type"]') as HTMLSelectElement;
@@ -445,17 +436,13 @@ export const openNewItemTemplateDialog = (options: {
                 const valueElement = modeElement.parentElement.querySelector<HTMLInputElement>('[data-role="field-value"]');
                 const useCurrentTime = modeElement.value === "currentTime";
                 valueElement.classList.toggle("fn__none", useCurrentTime);
+                valueElement.closest("[data-field-date-host]").classList.toggle("fn__none", useCurrentTime);
                 if (!useCurrentTime) {
                     valueElement.focus();
-                    try {
-                        (valueElement as HTMLInputElement & {showPicker?: () => void}).showPicker?.();
-                    } catch {
-                        // 浏览器会在当前事件不具备用户激活状态时拒绝打开选择器，输入框仍可正常点击选择。
-                    }
                 }
             });
         });
-        bindFieldLunarDates(hostElement);
+        fieldDates = bindFieldDates(hostElement);
         hostElement.querySelectorAll<HTMLElement>('[data-role="field-value"][data-value-type]:not([data-value-type="lunarDate"])').forEach(item => item.addEventListener("click", (event) => {
             event.preventDefault();
             event.stopPropagation();
@@ -490,7 +477,7 @@ export const openNewItemTemplateDialog = (options: {
             icon: "iconEdit",
             label: window.siyuan.languages.edit,
             click: () => {
-                collectCurrent();
+                if (collectCurrent() === false) { return; }
                 selectedIndex = templates.findIndex(item => item.id === itemTemplate.id);
                 render();
             },
@@ -500,7 +487,7 @@ export const openNewItemTemplateDialog = (options: {
             label: window.siyuan.languages.setAsDefault,
             disabled: itemTemplate.id === defaultTemplateID,
             click: () => {
-                collectCurrent();
+                if (collectCurrent() === false) { return; }
                 defaultTemplateID = itemTemplate.id;
                 render();
             },
@@ -511,7 +498,7 @@ export const openNewItemTemplateDialog = (options: {
             label: window.siyuan.languages.delete,
             warning: true,
             click: () => {
-                collectCurrent();
+                if (collectCurrent() === false) { return; }
                 const deletedIndex = templates.findIndex(item => item.id === itemTemplate.id);
                 if (deletedIndex < 0) {
                     return;
@@ -578,7 +565,7 @@ export const openNewItemTemplateDialog = (options: {
             insertIndex--;
         }
         if (oldIndex !== insertIndex) {
-            collectCurrent();
+            if (collectCurrent() === false) { return; }
             const [movedTemplate] = templates.splice(oldIndex, 1);
             templates.splice(insertIndex, 0, movedTemplate);
             if (selectedIndex === oldIndex) {
@@ -605,7 +592,7 @@ export const openNewItemTemplateDialog = (options: {
             return;
         }
         if (roleElement?.dataset.role === "add-template") {
-            collectCurrent();
+            if (collectCurrent() === false) { return; }
             templates.push({id: Lute.NewNodeID(), name: window.siyuan.languages.template, targetType: "detached", openAfterCreate: false});
             selectedIndex = templates.length - 1;
             render();
@@ -615,7 +602,7 @@ export const openNewItemTemplateDialog = (options: {
                 openTemplateActionMenu(roleElement, itemTemplate);
             }
         } else if (itemElement) {
-            collectCurrent();
+            if (collectCurrent() === false) { return; }
             selectedIndex = parseInt(itemElement.dataset.index);
             render();
         }
@@ -628,28 +615,27 @@ export const openNewItemTemplateDialog = (options: {
             showMessage(window.siyuan.languages.newItemTemplateUnavailableNotebookTip, 6000, "error");
             return;
         }
-        collectCurrent();
+        if (collectCurrent() === false) { return; }
         if (templates.some(item => !item.name)) {
             showMessage(window.siyuan.languages.nameEmpty, 6000, "error");
             return;
         }
         const undoData = options.undoData || options.data;
-        transaction(options.protyle, [{
-            action: "setAttrViewNewItemTemplates",
-            avID: options.data.id,
-            blockID: options.blockElement.dataset.nodeId,
-            data: {templates, defaultTemplateID},
-        }], [{
-            action: "setAttrViewNewItemTemplates",
-            avID: options.data.id,
-            blockID: options.blockElement.dataset.nodeId,
-            data: {templates: undoData.newItemTemplates || [], defaultTemplateID: undoData.defaultTemplateID || ""},
-        }], {
-            callback: () => {
-                dialog.destroy();
-                options.blockElement.removeAttribute("data-render");
-                avRender(options.blockElement, options.protyle);
-            },
+        void dialog.runPending(async () => {
+            await transaction(options.protyle, [{
+                action: "setAttrViewNewItemTemplates",
+                avID: options.data.id,
+                blockID: options.blockElement.dataset.nodeId,
+                data: {templates, defaultTemplateID},
+            }], [{
+                action: "setAttrViewNewItemTemplates",
+                avID: options.data.id,
+                blockID: options.blockElement.dataset.nodeId,
+                data: {templates: undoData.newItemTemplates || [], defaultTemplateID: undoData.defaultTemplateID || ""},
+            }], {awaitResponse: true});
+            options.blockElement.removeAttribute("data-render");
+            avRender(options.blockElement, options.protyle, undefined, true, undefined, true);
+            return true;
         });
     });
     render();
@@ -663,7 +649,12 @@ export const createAttributeViewItem = (options: {
 }) => {
     // 日历和时间线按日期排布条目，图表不显示条目，新建后默认打开条目以便补充内容。
     const isCalendar = ["calendar", "timeline", "chart", "form"].includes(options.blockElement.dataset.avType);
-    fetchPost("/api/av/createAttributeViewItem", {
+    if (options.blockElement.dataset.creatingItem === "true") return;
+    options.blockElement.dataset.creatingItem = "true";
+    const rootID = options.protyle.block.rootID;
+    const avID = options.blockElement.dataset.avId;
+    const blockID = options.blockElement.dataset.nodeId;
+    const request = {
         calendarDate: options.position?.calendarDate ?? getCalendarCreationDate(options.blockElement),
         calendarEndDate: options.position?.calendarEndDate,
         viewID: options.blockElement.getAttribute(Constants.CUSTOM_SY_AV_VIEW) || "",
@@ -674,7 +665,11 @@ export const createAttributeViewItem = (options: {
         groupID: options.position?.groupID || "",
         app: options.protyle.app.appId,
         session: options.protyle.id,
-    }, response => {
+    };
+    fetchWithDocumentSelection(selection => fetchSyncPost("/api/av/createAttributeViewItem", {...request, selection}, undefined, false),
+        {notebooks: [options.protyle.notebookId], isValid: () => options.blockElement.isConnected &&
+        options.blockElement.dataset.avId === avID && options.blockElement.dataset.nodeId === blockID && options.protyle.block.rootID === rootID && !options.protyle.disabled}).then(response => {
+        if (!response) return;
         if (response.code === 1 && response.data && "unavailableNotebook" in response.data && response.data.unavailableNotebook) {
             showMessage(window.siyuan.languages.newItemTemplateUnavailableNotebookTip, 6000, "error");
             return;
@@ -684,7 +679,7 @@ export const createAttributeViewItem = (options: {
             showMessage(warnings.map(item => escapeHtml(item)).join("<br>"));
         }
         options.blockElement.removeAttribute("data-render");
-        avRender(options.blockElement, options.protyle);
+        avRender(options.blockElement, options.protyle, undefined, true, undefined, true);
         if (response.code === 0 && response.data && "itemID" in response.data &&
             (response.data.openAfterCreate ?? isCalendar) && options.blockElement.isConnected && !options.protyle.disabled) {
             void openDatabaseRowByData(options.protyle, {
@@ -694,9 +689,9 @@ export const createAttributeViewItem = (options: {
                 boundBlockID: response.data.blockID, isDetached: response.data.isDetached,
                 focusPrimary: true,
                 focusTitle: response.data.openAfterCreate === true && !response.data.isDetached,
-            });
+            }, response.data.openInCurrentTab ? {currentPane: true} : undefined);
         }
-    });
+    }).finally(() => { delete options.blockElement.dataset.creatingItem; });
 };
 
 export const createAttributeViewItemDocs = (options: {
@@ -709,14 +704,21 @@ export const createAttributeViewItemDocs = (options: {
         return;
     }
     options.blockElement.dataset.createDocAndBind = "true";
-    fetchPost("/api/av/createAttributeViewItemDocs", {
+    const rootID = options.protyle.block.rootID;
+    const avID = options.blockElement.dataset.avId;
+    const blockID = options.blockElement.dataset.nodeId;
+    const request = {
         avID: options.blockElement.dataset.avId,
         blockID: options.blockElement.dataset.nodeId,
-        itemIDs: options.itemIDs,
+        itemIDs: [...options.itemIDs],
         saveMode: options.saveMode,
         app: options.protyle.app.appId,
         session: options.protyle.id,
-    }, response => {
+    };
+    fetchWithDocumentSelection(selection => fetchSyncPost("/api/av/createAttributeViewItemDocs", {...request, selection}, undefined, false),
+        {notebooks: [options.protyle.notebookId], isValid: () => options.blockElement.isConnected &&
+        options.blockElement.dataset.avId === avID && options.blockElement.dataset.nodeId === blockID && options.protyle.block.rootID === rootID && !options.protyle.disabled}).then(response => {
+        if (!response) return;
         if (response.code === 1 && response.data && "unavailableNotebook" in response.data && response.data.unavailableNotebook) {
             showMessage(window.siyuan.languages.newItemTemplateUnavailableNotebookTip, 6000, "error");
             return;
@@ -726,7 +728,7 @@ export const createAttributeViewItemDocs = (options: {
             showMessage(warnings.map(item => escapeHtml(item)).join("<br>"));
         }
         options.blockElement.removeAttribute("data-render");
-        avRender(options.blockElement, options.protyle);
+        avRender(options.blockElement, options.protyle, undefined, true, undefined, true);
     }).finally(() => {
         delete options.blockElement.dataset.createDocAndBind;
     });
@@ -755,7 +757,7 @@ const saveNewItemTemplateConfig = (options: {
     }], {
         callback: () => {
             options.blockElement.removeAttribute("data-render");
-            avRender(options.blockElement, options.protyle);
+            avRender(options.blockElement, options.protyle, undefined, true, undefined, true);
         },
     });
 };
