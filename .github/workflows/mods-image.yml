@@ -43,8 +43,11 @@ jobs:
           pnpm run api:check
       - name: Editor tests (databases and mods)
         working-directory: app
+        # Since SiYuan 3.8.12 some of these tests start Electron: they need a display (xvfb) and the Chromium sandbox,
+        # which Ubuntu 24.04 blocks unless unprivileged user namespaces are allowed.
         run: >
-          node --import tsx --test --test-concurrency=4
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 &&
+          xvfb-run -a node --import tsx --test --test-concurrency=4
           "src/protyle/render/av/**/*.test.ts"
           src/protyle/util/maskAmountsText.test.ts
           src/config/entryVisibility/catalog.test.ts
