@@ -6,6 +6,10 @@ What each mod does in detail is in [MODS.md](MODS.md).
 
 ## 3.8.12
 
+### mods.28 — 2026-12-09
+- Windows app: the meeting recorder (my-siyuan-mods plugin) can record the computer's sound, so the other
+  people in a Teams, Zoom or Meet call are transcribed too. Only SiYuan's own page can ask for it.
+
 ### mods.27 — 2026-12-09
 - Based on SiYuan 3.8.12 (was 3.8.9). Every mod is kept.
 - Import data works again for notebooks without encryption (fixed in SiYuan 3.8.12).

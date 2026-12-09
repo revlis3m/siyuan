@@ -62,3 +62,8 @@ Changes on top of the release:
   typing, selecting and pasting in its inputs stay in the inputs. Code: kernel/av/layout_form.go, kernel/model/attribute_view_form.go,
   app/src/protyle/render/av/form/.
 - Checks on a real instance: `mods-tests/` (API and browser checks run against the "mods-preview" build; see its README).
+- Computer sound for the meeting recorder (Windows desktop app): `getDisplayMedia` from SiYuan's own local page gets
+  the system "loopback" audio (what the PC plays: the other people in a Teams, Zoom or Meet call), with no picker.
+  The my-siyuan-mods plugin records it with the microphone (stereo: mic left, call right) and drops the screen track.
+  Refused for web content shown inside SiYuan, for screen-only requests and on other systems.
+  Code: app/electron/startup/systemAudioCapture.ts (installed on the default session in bootstrap.ts).
