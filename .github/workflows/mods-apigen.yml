@@ -1,10 +1,10 @@
 # revlis3m mods: regenerates the API declarations and schema on demand and uploads them as an artifact,
-# for environments that cannot run the Go generator. Push the commit to check to branch `mods-apigen`.
+# for environments that cannot run the Go generator. Push the commit to check to branch `mods-apigen` (or `mods-apigen-<name>`).
 name: Mods API generate
 
 on:
   push:
-    branches: [mods-apigen]
+    branches: [mods-apigen, 'mods-apigen-*']
   workflow_dispatch:
 
 permissions:
