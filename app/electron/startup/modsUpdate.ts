@@ -206,7 +206,7 @@ const check = async (): Promise<void> => {
         log(`updating to ${source.manifest.build} (${source.manifest.built}) from ${source.name}`);
         await stage(source, resources, next);
         log("update ready, installed when SiYuan quits");
-        new Notification({title: "SiYuan", body: "A SiYuan update is ready. It's installed the next time you quit SiYuan."}).show();
+        new Notification({title: "SiYuan", body: `A SiYuan update is ready (mods build ${source.manifest.build}, from ${source.name}). It's installed the next time you quit SiYuan.`}).show();
     } catch (error) {
         log("failed: " + error);
         fs.rmSync(next, {recursive: true, force: true});
