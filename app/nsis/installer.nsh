@@ -158,6 +158,9 @@ FunctionEnd
 !macroend
 
 !macro customInit
+    # revlis3m mods：随包的 draw.io 含有名为 data 的图标目录（img\lib\ibm\data），会被下面的工作空间检查误判；
+    # 它属于安装包内容，安装时会重新写入，因此检查前先删除。
+    RMDir /r "$INSTDIR\resources\stage\drawio"
     ${FindIt} "$INSTDIR" "data" $R0
     ${If} -1 != $R0
         !insertmacro WriteInstallLog "installer-rejected-workspace-data version=${VERSION} target=$INSTDIR detected=$R0"
@@ -169,6 +172,7 @@ FunctionEnd
 !macroend
 
 !macro customUnInit
+    RMDir /r "$INSTDIR\resources\stage\drawio"
     ${un.FindIt} "$INSTDIR" "data" $R0
     ${If} -1 != $R0
         MessageBox MB_ICONSTOP "检测到安装路径下包含了工作空间数据 $R0，请将工作空间文件夹移到其他位置后再试。$\n$\n\

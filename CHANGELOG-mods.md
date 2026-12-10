@@ -6,6 +6,10 @@ What each mod does in detail is in [MODS.md](MODS.md).
 
 ## 3.8.12
 
+### mods.32 — 2026-12-10
+- Windows installer: updating or uninstalling no longer stops with "workspace data detected" because of a folder
+  inside the included draw.io.
+
 ### mods.31 — 2026-12-10
 - draw.io comes with SiYuan: diagrams open on every PC (and in the Docker image) without internet or a separate
   draw.io server.
