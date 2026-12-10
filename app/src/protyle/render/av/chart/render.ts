@@ -231,10 +231,11 @@ export const renderChart = async (blockElement: HTMLElement, protyle: IProtyle, 
     const valueColumn = view.columns.find(column => column.id === settings.valueKeyID);
     const height = settings.height;
     let body: string;
+    // revlis3m mods：数字图表有视图描述时用描述作为标签（如“今天到期”），否则显示汇总方式。
     if (settings.chartType === "number") {
         body = `<div class="av__chart-number" style="height:${height}px">
     <div class="av__chart-number-value">${escapeHtml(formatChartValue(chartData?.total ?? null, labels.lang))}</div>
-    <div class="av__chart-number-label">${escapeHtml(chartData ? getChartMeasureLabel(chartData, valueColumn, labels) : labels.measures.count)}</div>
+    <div class="av__chart-number-label">${escapeHtml(view.desc?.trim() || (chartData ? getChartMeasureLabel(chartData, valueColumn, labels) : labels.measures.count))}</div>
 </div>`;
     } else if (!isChartGroupColumn(xColumn)) {
         body = `<div class="av__chart-empty" style="min-height:${height}px"><svg><use xlink:href="#iconAlignBottom"></use></svg>

@@ -97,6 +97,8 @@ Changes on top of the release:
   output, so a call app on a headset was missed. Local, authenticated admin requests only: never through a proxy
   or from another computer. The meeting plugin mixes the devices and falls back to Electron's capture on older builds.
   Code: kernel/modsaudio, kernel/server/mods_system_audio.go.
+- Number charts show the view's description as their label when it has one ("Due today"), instead of the measure
+  ("Count"). Code: app/src/protyle/render/av/chart/render.ts.
 - Sync to your own storage without an account: WebDAV, S3 and local-folder sync work without signing in to a SiYuan
   account or buying its licence (`canSyncToOwnStorage`, `syncNeedsAccount` in kernel/model/mods_own_sync.go; the
   frontend's `isPaidUser` in app/src/util/needSubscribe.ts). SiYuan's own cloud still needs its subscription. The
