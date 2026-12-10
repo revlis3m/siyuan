@@ -6,6 +6,10 @@ What each mod does in detail is in [MODS.md](MODS.md).
 
 ## 3.8.12
 
+### mods.34 — 2026-12-10
+- Windows: meeting recordings hear every output device, not just the default one, so a call playing on a headset
+  is recorded.
+
 ### mods.33 — 2026-12-10
 - Windows app: updates itself, from GitHub or from the meeting PC (whichever has the newer build), without the
   installer: the changed files download in the background and replace the old ones when SiYuan quits. It never

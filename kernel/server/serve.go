@@ -168,6 +168,7 @@ func Serve(fastMode bool, cookieKey string) {
 	serveAppearance(ginServer)
 	serveBootAppearanceAssets(ginServer)
 	serveWebSocket(ginServer)
+	serveModsSystemAudio(ginServer) // revlis3m mods: every output device for meeting recordings
 	serveMCP(ginServer)
 	serveWebDAV(ginServer)
 	serveCalDAV(ginServer)

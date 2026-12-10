@@ -91,6 +91,12 @@ Changes on top of the release:
   official installers in mods builds (they would replace the mods build).
   Code: app/electron/shared/modsUpdate.ts, kernel/model/mods_no_official_update.go, the Pack mods update steps of
   .github/workflows/desktop-build.yml, the publish job of .github/workflows/mods-windows.yml.
+- Every output device for meeting recordings (Windows): `/ws/mods/system-audio` streams, as binary messages, the
+  sound of every active output device (WASAPI loopback, re-listed every 3 s so a headset plugged in mid-call joins),
+  mono float32 per device (kernel/modsaudio, encoding in Chunk.Encode). Electron's loopback only hears the default
+  output, so a call app on a headset was missed. Local, authenticated admin requests only: never through a proxy
+  or from another computer. The meeting plugin mixes the devices and falls back to Electron's capture on older builds.
+  Code: kernel/modsaudio, kernel/server/mods_system_audio.go.
 - Sync to your own storage without an account: WebDAV, S3 and local-folder sync work without signing in to a SiYuan
   account or buying its licence (`canSyncToOwnStorage`, `syncNeedsAccount` in kernel/model/mods_own_sync.go; the
   frontend's `isPaidUser` in app/src/util/needSubscribe.ts). SiYuan's own cloud still needs its subscription. The
