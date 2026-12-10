@@ -23,6 +23,7 @@ apt-get update
 apt-get install -y --no-install-recommends python3
 python3 /scripts/prepare-ocr.py
 pnpm run build
+node scripts/fetch-drawio.mjs
 node scripts/trimChangelogs.js
 mkdir /artifacts
 mv appearance stage guide /artifacts/

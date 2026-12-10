@@ -56,3 +56,4 @@ muslbin/
 /.cache/ocr/
 /app/stage/ocr/models/
 /app/stage/ocr/runtime/
+/app/stage/drawio/

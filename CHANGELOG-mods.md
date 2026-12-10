@@ -6,6 +6,10 @@ What each mod does in detail is in [MODS.md](MODS.md).
 
 ## 3.8.12
 
+### mods.31 — 2026-12-10
+- draw.io comes with SiYuan: diagrams open on every PC (and in the Docker image) without internet or a separate
+  draw.io server.
+
 ### mods.30 — 2026-12-10
 - Sync to your own storage (WebDAV, S3 or a folder) works without a SiYuan account or licence. SiYuan's own cloud
   still needs its subscription.

@@ -74,6 +74,12 @@ Changes on top of the release:
   pairs with the meeting PC (the worker in the private meeting-test project), downloads the my-siyuan-mods plugin
   from it, turns plugins on and reloads; my-siyuan-mods then keeps itself up to date from the meeting PC.
   Code: kernel/model/mods_bundled_plugins.go, loadPetals in kernel/model/plugin.go, app/electron-builder.yml.
+- draw.io editor included (Windows installer and Docker image): the build puts draw.io (jgraph/drawio, Apache-2.0,
+  pinned release checked by SHA-256, without the Java server and the editor's dev sources) in `app/stage/drawio/`,
+  served by the kernel's existing /stage route at /stage/drawio/. The my-siyuan-mods plugin opens its diagrams there,
+  with no internet and no separate draw.io server.
+  Code: app/scripts/fetch-drawio.mjs, run after the UI build in .github/workflows/desktop-build.yml and
+  docker/Dockerfile.mods.
 - Sync to your own storage without an account: WebDAV, S3 and local-folder sync work without signing in to a SiYuan
   account or buying its licence (`canSyncToOwnStorage`, `syncNeedsAccount` in kernel/model/mods_own_sync.go; the
   frontend's `isPaidUser` in app/src/util/needSubscribe.ts). SiYuan's own cloud still needs its subscription. The

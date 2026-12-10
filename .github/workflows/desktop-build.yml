@@ -127,6 +127,10 @@ jobs:
         run: pnpm run build
         working-directory: ${{ github.workspace }}/go/src/github.com/${{ github.repository }}/app
 
+      - name: Fetch draw.io (mods)
+        run: node scripts/fetch-drawio.mjs
+        working-directory: ${{ github.workspace }}/go/src/github.com/${{ github.repository }}/app
+
       - name: Clean Build and Kernel Directories
         run: |
           rm -rf "${{ github.workspace }}/go/src/github.com/${{ github.repository }}/app/build"
