@@ -80,6 +80,17 @@ Changes on top of the release:
   with no internet and no separate draw.io server.
   Code: app/scripts/fetch-drawio.mjs, run after the UI build in .github/workflows/desktop-build.yml and
   docker/Dockerfile.mods.
+- Self-update without the installer (Windows): each build publishes `mods-build.json` (build time, Electron version,
+  size and SHA-256 of every program file, written by app/scripts/mods-build-manifest.js from afterPack) and
+  `mods-update.zip` (the program files without Pandoc) in release mods-windows. The app checks 2 minutes after start,
+  then every 6 hours, GitHub and the meeting PC set as WebDAV sync storage (its worker serves its own installed
+  SiYuan read-only at /mods-update/), takes the newest build with the same Electron version, hard-links the unchanged
+  files and downloads the others into `resources.next` next to `resources`, and checks every hash. When SiYuan quits,
+  `mods-update.cmd` (cmd built-ins only) waits until `resources` is free and swaps the folders, or leaves everything
+  as it was. A new Electron version still needs the installer: the app says so once. The kernel never downloads
+  official installers in mods builds (they would replace the mods build).
+  Code: app/electron/startup/modsUpdate.ts, kernel/model/mods_no_official_update.go, the Pack mods update steps of
+  .github/workflows/desktop-build.yml, the publish job of .github/workflows/mods-windows.yml.
 - Sync to your own storage without an account: WebDAV, S3 and local-folder sync work without signing in to a SiYuan
   account or buying its licence (`canSyncToOwnStorage`, `syncNeedsAccount` in kernel/model/mods_own_sync.go; the
   frontend's `isPaidUser` in app/src/util/needSubscribe.ts). SiYuan's own cloud still needs its subscription. The

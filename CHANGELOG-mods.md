@@ -6,6 +6,11 @@ What each mod does in detail is in [MODS.md](MODS.md).
 
 ## 3.8.12
 
+### mods.33 — 2026-12-10
+- Windows app: updates itself, from GitHub or from the meeting PC (whichever has the newer build), without the
+  installer: the changed files download in the background and replace the old ones when SiYuan quits. It never
+  installs the official SiYuan over the mods build.
+
 ### mods.32 — 2026-12-10
 - Windows installer: updating or uninstalling no longer stops with "workspace data detected" because of a folder
   inside the included draw.io.

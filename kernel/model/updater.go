@@ -367,6 +367,10 @@ func isVersionUpToDate(releaseVer string) bool {
 var skipInstallPkgPlatformCached = -1
 
 func skipNewVerInstallPkg() bool {
+	if modsSkipOfficialInstallPkg() {
+		return true
+	}
+
 	confSystemSnapshot := Conf.LoadSystem()
 
 	if skipInstallPkgPlatformCached == -1 {

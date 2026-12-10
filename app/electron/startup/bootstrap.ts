@@ -25,6 +25,7 @@ import {initializeLinuxInputMethod} from "./linuxInputMethod";
 import {resolveStartupBranch, runStartupBranch} from "./startupBranches";
 import {installKernelRequestLog} from "../kernel/kernelRequestLog";
 import {installSystemAudioCapture} from "./systemAudioCapture";
+import {installModsUpdate} from "./modsUpdate";
 import {createConnectionRuntime} from "../remote/connectionRuntime";
 import {registerProtocolClient} from "./protocolClient";
 import {emptyLastWorkspaceProbe, readLastWorkspace} from "./lastWorkspace";
@@ -253,6 +254,8 @@ const prepareSession = (): void => {
     installKernelRequestLog(session.defaultSession, {getTarget: getWindowKernelTarget});
     // mods: meeting recorder can record what the PC plays (calls), see systemAudioCapture.ts
     installSystemAudioCapture(session.defaultSession);
+    // mods: updates itself from GitHub or the meeting PC, see modsUpdate.ts
+    installModsUpdate();
     // 仅本进程启动的本地内核允许自签名证书，远程内核始终使用系统信任链。
     const kernelMode = state.startup.remoteKernelTarget ? "remote" : "local";
     session.defaultSession.setCertificateVerifyProc((request, callback) => {
