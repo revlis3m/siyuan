@@ -4,6 +4,7 @@ import * as fs from "node:fs";
 import {errorMessage} from "../shared/errors";
 import {paths, state, writeLog} from "../shared/runtime";
 import {hasTray} from "../shared/traySupport";
+import {swapOnQuit} from "../shared/modsUpdate";
 import {markExpectedRendererExit} from "./windowLifecycle";
 import {removeWorkspace} from "./windowRegistry";
 import type {Workspace} from "../shared/types";
@@ -101,6 +102,8 @@ const finishLastWorkspace = (mainWindow: BrowserWindow, errorWindowId?: number):
         mainWindow.destroy();
     } else {
         relaunchConnection();
+        // mods: installs a downloaded SiYuan update once this process and the kernel are gone
+        swapOnQuit();
         app.exit();
     }
     globalShortcut.unregisterAll();

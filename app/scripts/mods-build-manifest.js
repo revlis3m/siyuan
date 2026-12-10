@@ -1,5 +1,5 @@
 // revlis3m mods：为 Windows 构建的 resources 目录生成 mods-build.json，供桌面端 mods 自更新
-// （electron/startup/modsUpdate.ts）比较版本并只下载变化的文件。
+// （electron/shared/modsUpdate.ts）比较版本并只下载变化的文件。
 // 内容：build（提交）、built（构建时间，比较新旧）、electron（Electron 版本，不同则只能用安装包更新）、
 // files（相对路径 → [大小, SHA-256]）。
 const crypto = require("crypto");

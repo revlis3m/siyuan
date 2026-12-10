@@ -65,7 +65,7 @@ jobs:
           gh release view mods-windows >/dev/null 2>&1 || gh release create mods-windows --prerelease --target mods --title "mods Windows installer" --notes "$notes"
           gh release edit mods-windows --notes "$notes"
           gh release upload mods-windows "$out" "$out.sha256" --clobber
-          # self-update of installed mods builds (app/electron/startup/modsUpdate.ts): zip first, manifest last, so
+          # self-update of installed mods builds (app/electron/shared/modsUpdate.ts): zip first, manifest last, so
           # a PC that sees the new manifest finds its zip
           gh release upload mods-windows update/mods-update.zip --clobber
           gh release upload mods-windows update/mods-build.json --clobber

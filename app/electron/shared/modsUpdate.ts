@@ -9,7 +9,7 @@ import * as path from "node:path";
 import {Readable} from "node:stream";
 import {pipeline} from "node:stream/promises";
 import {app, Notification} from "electron";
-import {paths, state, writeLog} from "../shared/runtime";
+import {paths, state, writeLog} from "./runtime";
 
 const GITHUB_RELEASE = "https://github.com/revlis3m/siyuan/releases/download/mods-windows/";
 const MANIFEST = "mods-build.json";
@@ -186,11 +186,15 @@ const check = async (): Promise<void> => {
     const resources = process.resourcesPath;
     const next = path.join(path.dirname(resources), "resources.next");
     try {
-        if (fs.existsSync(path.join(next, READY))) {
-            return;
+        // 已备好的更新只在出现更新的构建时重新准备
+        let staged = "";
+        try {
+            staged = fs.readFileSync(path.join(next, READY), "utf8").trim();
+        } catch {
+            staged = "";
         }
         const local = readJson<ModsManifest>(path.join(resources, MANIFEST));
-        const localBuilt = local?.built || "";
+        const localBuilt = [local?.built || "", staged].sort().pop() || "";
         const newer = (await loadSources()).filter((source) => source.manifest.built > localBuilt);
         const usable = newer.filter((source) => source.manifest.electron === process.versions.electron)
             .sort((a, b) => b.manifest.built.localeCompare(a.manifest.built) || (a.fetchFile ? -1 : 1));
@@ -235,7 +239,14 @@ const SWAP_SCRIPT = [
     "",
 ].join("\r\n");
 
+let swapStarted = false;
+
+// 思源正常退出走 appExit.ts 的 app.exit()，不会触发 will-quit，因此在那里直接调用；will-quit 覆盖其余 app.quit() 退出
 const swapOnQuit = (): void => {
+    if (swapStarted || process.platform !== "win32" || !app.isPackaged) {
+        return;
+    }
+    swapStarted = true;
     const installDir = path.dirname(process.resourcesPath);
     if (!fs.existsSync(path.join(installDir, "resources.next", READY))) {
         return;
@@ -266,4 +277,4 @@ const installModsUpdate = (): void => {
     setInterval(() => void check(), CHECK_INTERVAL);
 };
 
-export {installModsUpdate};
+export {installModsUpdate, swapOnQuit};

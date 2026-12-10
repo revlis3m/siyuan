@@ -418,7 +418,7 @@ jobs:
         run: pnpm run ${{ fromJSON(inputs.config).electron_args }}
         working-directory: ${{ github.workspace }}/go/src/github.com/${{ github.repository }}/app
 
-      # mods: what the desktop self-update downloads (app/electron/startup/modsUpdate.ts): the manifest of the
+      # mods: what the desktop self-update downloads (app/electron/shared/modsUpdate.ts): the manifest of the
       # program files and a zip of them, Pandoc left out (pinned, it never changes between mods builds).
       - name: Pack mods update (Windows)
         if: ${{ !inputs.runtime_only && fromJSON(inputs.config).goos == 'windows' }}

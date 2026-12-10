@@ -25,7 +25,7 @@ import {initializeLinuxInputMethod} from "./linuxInputMethod";
 import {resolveStartupBranch, runStartupBranch} from "./startupBranches";
 import {installKernelRequestLog} from "../kernel/kernelRequestLog";
 import {installSystemAudioCapture} from "./systemAudioCapture";
-import {installModsUpdate} from "./modsUpdate";
+import {installModsUpdate} from "../shared/modsUpdate";
 import {createConnectionRuntime} from "../remote/connectionRuntime";
 import {registerProtocolClient} from "./protocolClient";
 import {emptyLastWorkspaceProbe, readLastWorkspace} from "./lastWorkspace";

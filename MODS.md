@@ -89,7 +89,7 @@ Changes on top of the release:
   `mods-update.cmd` (cmd built-ins only) waits until `resources` is free and swaps the folders, or leaves everything
   as it was. A new Electron version still needs the installer: the app says so once. The kernel never downloads
   official installers in mods builds (they would replace the mods build).
-  Code: app/electron/startup/modsUpdate.ts, kernel/model/mods_no_official_update.go, the Pack mods update steps of
+  Code: app/electron/shared/modsUpdate.ts, kernel/model/mods_no_official_update.go, the Pack mods update steps of
   .github/workflows/desktop-build.yml, the publish job of .github/workflows/mods-windows.yml.
 - Sync to your own storage without an account: WebDAV, S3 and local-folder sync work without signing in to a SiYuan
   account or buying its licence (`canSyncToOwnStorage`, `syncNeedsAccount` in kernel/model/mods_own_sync.go; the
