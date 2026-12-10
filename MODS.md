@@ -83,7 +83,7 @@ Changes on top of the release:
 - Self-update without the installer (Windows): each build publishes `mods-build.json` (build time, Electron version,
   size and SHA-256 of every program file, written by app/scripts/mods-build-manifest.js from afterPack) and
   `mods-update.zip` (the program files without Pandoc) in release mods-windows. The app checks 2 minutes after start,
-  then every 6 hours, GitHub and the meeting PC set as WebDAV sync storage (its worker serves its own installed
+  then every hour, GitHub and the meeting PC set as WebDAV sync storage (its worker serves its own installed
   SiYuan read-only at /mods-update/), takes the newest build with the same Electron version, hard-links the unchanged
   files and downloads the others into `resources.next` next to `resources`, and checks every hash. When SiYuan quits,
   `mods-update.cmd` (cmd built-ins only) waits until `resources` is free and swaps the folders, or leaves everything

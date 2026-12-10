@@ -15,7 +15,7 @@ const GITHUB_RELEASE = "https://github.com/revlis3m/siyuan/releases/download/mod
 const MANIFEST = "mods-build.json";
 const READY = ".mods-ready";
 const FIRST_CHECK_DELAY = 2 * 60 * 1000;
-const CHECK_INTERVAL = 6 * 60 * 60 * 1000;
+const CHECK_INTERVAL = 60 * 60 * 1000;
 
 type ModsManifest = {build: string; built: string; electron: string; files: Record<string, [number, string]>};
 
