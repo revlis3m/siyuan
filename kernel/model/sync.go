@@ -493,6 +493,10 @@ func syncAdmission(boot, exit, byHand bool) (bool, string) {
 	if !byHand && !exit && notifyAutoSyncPaused() {
 		return false, ""
 	}
+	// mods：同步存储离线时跳过自动、启动和退出同步，思源继续使用本机数据。
+	if !byHand && syncStorageUnreachable(confSyncReadSnapshot) {
+		return false, ""
+	}
 	return true, ""
 }
 

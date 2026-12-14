@@ -774,7 +774,10 @@ func closeKernel(ctx context.Context, force, setCurrentWorkspace bool, execInsta
 			((IsSubscriber() && conf.ProviderSiYuan == confSyncSnapshot.Provider) || conf.ProviderSiYuan != confSyncSnapshot.Provider) {
 			diagnostic.Stage("exit sync")
 			if checkSync(false, true, false) {
-				if err := syncDataLockedContext(ctx, true, false); err != nil {
+				if err := syncDataLockedContext(ctx, true, false); err != nil && exitSyncFailedOffline(ctx, err, Conf.LoadSync()) {
+					// mods：存储在同步途中离线，不让内核留在后台占用工作空间锁。
+					logging.LogWarnf("exit sync failed because the sync storage is offline, exit anyway: %s", err)
+				} else if err != nil {
 					exitCode = 1
 					if 1 != execInstallPkg && !skipNewVerInstallPkg() {
 						installPkgPath = getNewVerInstallPkgPath(false)

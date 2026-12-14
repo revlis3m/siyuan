@@ -86,7 +86,7 @@ type KernelBootContext = {
     showErrorWindow: (...args: unknown[]) => number;
     exitApp: () => void;
     childProcess: {
-        spawn: (file: string, args: string[]) => {pid: number; on: (event: string, callback: () => void) => void};
+        spawn: (file: string, args: string[]) => {pid: number; exitCode: number | null; kill: () => void; on: (event: string, callback: () => void) => void};
         execFile: (file: string, args: string[], options: {timeout?: number}, callback: (error: unknown,
             stdout: string) => void) => void;
     };
@@ -210,9 +210,10 @@ const setup = (t: any, progress, options: {
         exitApp: () => events.push("exit-app"),
         childProcess: {spawn: (_file, args) => {
             events.push(["spawn-args", Array.from(args)]);
-            return {pid: 123 + spawns++, on: (event, callback) => {
+            const port = String(args[args.indexOf("--port") + 1]);
+            return {pid: 123 + spawns++, exitCode: null, kill: () => events.push(["kill-kernel", port]), on: (event, callback) => {
                 assert.equal(event, "close");
-                closeKernels.set(String(args[args.indexOf("--port") + 1]), callback);
+                closeKernels.set(port, callback);
             }};
         }, execFile: (file, args, options, callback) => {
             events.push(["exec-file", file, args.join(" "), options.timeout]);
@@ -916,6 +917,17 @@ test("a hanging kernel version request fails boot after the retry budget instead
     assert.equal(exits(fixture).length, 1);
     assert.equal(fixture.window.destroyed, true);
     assert.ok(fixture.events.some(event => Array.isArray(event) && event[1] === "The kernel is not responding"));
+    assert.deepEqual(fixture.events.filter(event => Array.isArray(event) && event[0] === "kill-kernel"), [["kill-kernel", "6806"]]);
+});
+
+test("a kernel that never answers its version is stopped so it cannot take the workspace lock later", async (t) => {
+    const fixture = setup(t, certificateChange, {version: () => new Error("net::ERR_CONNECTION_REFUSED")});
+    assert.equal(await fixture.run(), undefined);
+    assert.equal(fixture.versionRequests(), 15);
+    assert.equal(fixture.requests(), 0);
+    assert.deepEqual(fixture.events.filter(event => Array.isArray(event) && event[0] === "kill-kernel"), [["kill-kernel", "6806"]]);
+    assert.ok(fixture.events.includes("stopping unanswered kernel [pid=123, port=6806]"));
+    assert.equal(fixture.window.destroyed, true);
 });
 
 test("a hanging kernel version request logs the local TCP configuration for diagnosis", async (t) => {

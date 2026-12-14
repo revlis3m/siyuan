@@ -354,6 +354,18 @@ const createKernelBoot = ({
         });
     };
 
+    // 结束仍在运行的本次内核进程，按预期退出登记，不再弹出内核异常退出提示。
+    const stopUnansweredKernel = (attempt: KernelAttempt): void => {
+        const {startup, kernelPort} = attempt;
+        const kernelProcess = startup.process;
+        if (!startup.kernelRunning || !kernelProcess || kernelProcess.exitCode !== null) {
+            return;
+        }
+        state.kernel.expectedExitPorts.add(kernelPort.toString());
+        writeLog(`stopping unanswered kernel [pid=${kernelProcess.pid}, port=${kernelPort}]`);
+        kernelProcess.kill();
+    };
+
     // 轮询内核版本接口，版本匹配时返回 true；失败时自行提示并结束本次尝试。
     const waitForKernelVersion = async (attempt: KernelAttempt): Promise<boolean> => {
         const {startup, kernelPort} = attempt;
@@ -380,6 +392,8 @@ const createKernelBoot = ({
                     } else {
                         showStaticMessage(kernelPortUnavailableMessage);
                     }
+                    // mods：内核尚未应答时退出请求无法送达，结束本次拉起的进程，避免它稍后启动完成并一直占用工作空间锁
+                    stopUnansweredKernel(attempt);
                     startup.window.destroy();
                     attempt.settle(false);
                     return false;

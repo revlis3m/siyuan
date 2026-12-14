@@ -103,3 +103,11 @@ Changes on top of the release:
   account or buying its licence (`canSyncToOwnStorage`, `syncNeedsAccount` in kernel/model/mods_own_sync.go; the
   frontend's `isPaidUser` in app/src/util/needSubscribe.ts). SiYuan's own cloud still needs its subscription. The
   meeting worker serves such a WebDAV storage on the meeting PC, and my-siyuan-mods sets paired PCs up to sync through it.
+- Every PC works on its own when the meeting PC is off: before an automatic, startup or exit sync, the kernel tries a
+  3-second TCP connection to the WebDAV endpoint and skips the sync when it cannot connect (logged once per change).
+  A sync started by hand still runs and shows its error. If an exit sync fails and the storage is then unreachable, the
+  kernel exits anyway instead of staying in the background with the workspace lock. When the desktop app gives up
+  waiting for a kernel that never answered, it stops that kernel process, so it cannot finish booting later and hold
+  the lock (every later start then failed with "workspace is locked").
+  Code: kernel/model/mods_sync_offline.go (hooks in syncAdmission and Close in conf.go),
+  stopUnansweredKernel in app/electron/kernel/kernelBoot.ts.
