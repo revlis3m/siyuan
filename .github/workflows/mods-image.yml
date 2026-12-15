@@ -49,7 +49,7 @@ jobs:
         run: >
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 &&
           node node_modules/electron/install.js &&
-          xvfb-run -a node --import tsx --test --test-concurrency=4
+          xvfb-run -a node --import tsx --experimental-test-module-mocks --test --test-concurrency=4
           "src/protyle/render/av/**/*.test.ts"
           src/protyle/util/maskAmountsText.test.ts
           src/config/entryVisibility/catalog.test.ts
