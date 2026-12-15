@@ -28,7 +28,8 @@ jobs:
           cache-dependency-path: kernel/go.sum
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          # app/package.json requires Node 24; the Electron test fixture uses t.mock.module's `exports` option (Node 24).
+          node-version: 24
       - name: Kernel builds
         working-directory: kernel
         run: CGO_ENABLED=1 go build -tags "fts5 sqlcipher" -o /tmp/kernel .
