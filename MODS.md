@@ -99,6 +99,10 @@ Changes on top of the release:
   Code: kernel/modsaudio, kernel/server/mods_system_audio.go.
 - Number charts show the view's description as their label when it has one ("Due today"), instead of the measure
   ("Count"). Code: app/src/protyle/render/av/chart/render.ts.
+- Databases merge across devices: after a sync, a global database that both devices changed is merged three ways
+  against the last snapshot they agreed on (refs/latest-sync) instead of one whole file winning: rows added on either
+  side are kept, deletions stay unless the row was edited since, each cell keeps its newest edit
+  (kernel/model/mods_av_sync_merge.go).
 - Sync to your own storage without an account: WebDAV, S3 and local-folder sync work without signing in to a SiYuan
   account or buying its licence (`canSyncToOwnStorage`, `syncNeedsAccount` in kernel/model/mods_own_sync.go; the
   frontend's `isPaidUser` in app/src/util/needSubscribe.ts). SiYuan's own cloud still needs its subscription. The

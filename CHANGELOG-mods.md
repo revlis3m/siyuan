@@ -1,10 +1,15 @@
 # revlis3m mods: changelog
 
 One entry per published image `ghcr.io/revlis3m/siyuan:<release>-mods.<n>`. Newest first.
-Numbers that are missing (2, 3, 8, 10, 17, 20, 23, 24, 25, 26) were builds that failed or were cancelled, or runs of a mods-check-* branch (checks only): no image exists for them.
+Numbers that are missing (2, 3, 8, 10, 17, 20, 23, 24, 25, 26, 35 to 44) were builds that failed or were cancelled, or runs of a mods-check-* branch (checks only): no image exists for them.
 What each mod does in detail is in [MODS.md](MODS.md).
 
 ## 3.8.12
+
+### mods.45 — 2026-12-20
+- Sync: when the same database changed on two devices before they synced, rows from both are kept instead of one
+  device's whole file winning. Deleted rows stay deleted unless the other device edited them since; each cell keeps
+  its newest edit. The other version still goes to the sync history.
 
 ### mods.34 — 2026-12-10
 - Windows: meeting recordings hear every output device, not just the default one, so a call playing on a headset
