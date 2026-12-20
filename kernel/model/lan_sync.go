@@ -257,6 +257,7 @@ func newSyncRepositoryWithAssetSourceLocked() (ret *dejavu.Repo, err error) {
 	if nil != err {
 		return
 	}
+	rememberAVMergeBase(ret) // revlis3m mods: base for merging databases changed on two devices
 	lanSyncManagerMu.RLock()
 	manager := lanSyncManager
 	lanSyncManagerMu.RUnlock()

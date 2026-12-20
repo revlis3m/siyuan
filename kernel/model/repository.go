@@ -2562,6 +2562,7 @@ func calcPetalDiff(beforeSyncPetals []*Petal, mergeResult *dejavu.MergeResult) {
 
 func processSyncMergeResult(exit, byHand bool, mergeResult *dejavu.MergeResult, trafficStat *dejavu.TrafficStat, mode string,
 	elapsed time.Duration, immediateIndex bool, previousNotebookConfs map[string][]byte) {
+	mergeSyncedAttributeViews(mergeResult) // revlis3m mods: keep the rows of both devices
 	memorySyncSourcesChanged(mergeResult)
 	reloadSyncedDAV(mergeResult, &calendars, &contacts)
 	if !exit {
